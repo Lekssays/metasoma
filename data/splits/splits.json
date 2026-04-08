@@ -1,0 +1,193 @@
+{
+  "seed": 42,
+  "max_packets": 500000,
+  "chunk_size": 5000,
+  "train_ratio": 0.8,
+  "val_ratio": 0.1,
+  "test_ratio": 0.1,
+  "families": {
+    "kitsune_mirai": {
+      "paths": [
+        "data/raw/kitsune_csv/mirai.csv"
+      ],
+      "total_packets": 169442,
+      "train_end": 135553,
+      "val_end": 152497,
+      "train_packets": 135553,
+      "val_packets": 16944,
+      "test_packets": 16945,
+      "mal_rate": 0.4427,
+      "train_mal_rate": 0.3033,
+      "val_mal_rate": 1.0,
+      "test_mal_rate": 1.0,
+      "train_nmal_rate": 0.1702,
+      "train_natk_rate": 0.1332,
+      "dataset": "kitsune"
+    },
+    "medbiot_bashlite": {
+      "paths": [
+        "data/raw/medbiot_csv/bashlite.csv"
+      ],
+      "total_packets": 500000,
+      "train_end": 400000,
+      "val_end": 450000,
+      "train_packets": 400000,
+      "val_packets": 50000,
+      "test_packets": 50000,
+      "mal_rate": 0.5587,
+      "train_mal_rate": 0.6734,
+      "val_mal_rate": 0.2,
+      "test_mal_rate": 0.0,
+      "train_nmal_rate": 0.3367,
+      "train_natk_rate": 0.3367,
+      "dataset": "medbiot"
+    },
+    "medbiot_mirai": {
+      "paths": [
+        "data/raw/medbiot_csv/mirai.csv"
+      ],
+      "total_packets": 500000,
+      "train_end": 400000,
+      "val_end": 450000,
+      "train_packets": 400000,
+      "val_packets": 50000,
+      "test_packets": 50000,
+      "mal_rate": 0.4872,
+      "train_mal_rate": 0.359,
+      "val_mal_rate": 1.0,
+      "test_mal_rate": 1.0,
+      "train_nmal_rate": 0.1281,
+      "train_natk_rate": 0.231,
+      "dataset": "medbiot"
+    },
+    "medbiot_torii": {
+      "paths": [
+        "data/raw/medbiot_csv/torii.csv"
+      ],
+      "total_packets": 500000,
+      "train_end": 400000,
+      "val_end": 450000,
+      "train_packets": 400000,
+      "val_packets": 50000,
+      "test_packets": 50000,
+      "mal_rate": 0.5384,
+      "train_mal_rate": 0.4696,
+      "val_mal_rate": 0.8138,
+      "test_mal_rate": 0.813,
+      "train_nmal_rate": 0.2348,
+      "train_natk_rate": 0.2348,
+      "dataset": "medbiot"
+    },
+    "iot23_Gagfyt": {
+      "paths": [
+        "data/raw/iot23/CTU-IoT-Malware-Capture-60-1.csv"
+      ],
+      "total_packets": 500000,
+      "train_end": 400000,
+      "val_end": 450000,
+      "train_packets": 400000,
+      "val_packets": 50000,
+      "test_packets": 50000,
+      "mal_rate": 0.9986,
+      "train_mal_rate": 0.9983,
+      "val_mal_rate": 0.9993,
+      "test_mal_rate": 0.9996,
+      "train_nmal_rate": 0.9228,
+      "train_natk_rate": 0.0755,
+      "dataset": "iot23"
+    },
+    "iot23_Mirai": {
+      "paths": [
+        "data/raw/iot23/CTU-IoT-Malware-Capture-34-1.csv",
+        "data/raw/iot23/CTU-IoT-Malware-Capture-44-1.csv"
+      ],
+      "total_packets": 23382,
+      "train_end": 18705,
+      "val_end": 21043,
+      "train_packets": 18705,
+      "val_packets": 2338,
+      "test_packets": 2339,
+      "mal_rate": 0.9087,
+      "train_mal_rate": 0.9063,
+      "val_mal_rate": 0.9855,
+      "test_mal_rate": 0.8516,
+      "train_nmal_rate": 0.4552,
+      "train_natk_rate": 0.4511,
+      "dataset": "iot23"
+    },
+    "iot23_Torii": {
+      "paths": [
+        "data/raw/iot23/CTU-IoT-Malware-Capture-20-1.csv",
+        "data/raw/iot23/CTU-IoT-Malware-Capture-21-1.csv"
+      ],
+      "total_packets": 6495,
+      "train_end": 5196,
+      "val_end": 5845,
+      "train_packets": 5196,
+      "val_packets": 649,
+      "test_packets": 650,
+      "mal_rate": 0.0046,
+      "train_mal_rate": 0.0038,
+      "val_mal_rate": 0.0139,
+      "test_mal_rate": 0.0015,
+      "train_nmal_rate": 0.0019,
+      "train_natk_rate": 0.0019,
+      "dataset": "iot23"
+    },
+    "iot23_Trojan": {
+      "paths": [
+        "data/raw/iot23/CTU-IoT-Malware-Capture-42-1.csv"
+      ],
+      "total_packets": 4426,
+      "train_end": 3540,
+      "val_end": 3983,
+      "train_packets": 3540,
+      "val_packets": 443,
+      "test_packets": 443,
+      "mal_rate": 0.0014,
+      "train_mal_rate": 0.0017,
+      "val_mal_rate": 0.0,
+      "test_mal_rate": 0.0,
+      "train_nmal_rate": 0.0008,
+      "train_natk_rate": 0.0008,
+      "dataset": "iot23"
+    },
+    "iot23_Hakai": {
+      "paths": [
+        "data/raw/iot23/CTU-IoT-Malware-Capture-8-1.csv"
+      ],
+      "total_packets": 10403,
+      "train_end": 8322,
+      "val_end": 9362,
+      "train_packets": 8322,
+      "val_packets": 1040,
+      "test_packets": 1041,
+      "mal_rate": 0.7903,
+      "train_mal_rate": 0.7906,
+      "val_mal_rate": 0.7702,
+      "test_mal_rate": 0.8088,
+      "train_nmal_rate": 0.3953,
+      "train_natk_rate": 0.3953,
+      "dataset": "iot23"
+    },
+    "iot23_Benign": {
+      "paths": [
+        "data/raw/iot23/CTU-Honeypot-Capture-4-1.csv",
+        "data/raw/iot23/CTU-Honeypot-Capture-5-1.csv"
+      ],
+      "total_packets": 1715,
+      "train_end": 1372,
+      "val_end": 1543,
+      "train_packets": 1372,
+      "val_packets": 171,
+      "test_packets": 172,
+      "mal_rate": 0.0,
+      "train_mal_rate": 0.0,
+      "val_mal_rate": 0.0,
+      "test_mal_rate": 0.0,
+      "train_nmal_rate": 0.0,
+      "train_natk_rate": 0.0,
+      "dataset": "iot23"
+    }
+  }
+}
