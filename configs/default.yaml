@@ -1,0 +1,71 @@
+# Single source of truth for all Metasoma R2 (ACM TOPS) experiments.
+# Every value here matches Section 5.2 of the manuscript verbatim.
+
+seeds: [42, 123, 456]
+primary_seed: 42
+
+data:
+  kitsune_dir: data/raw/kitsune_csv
+  medbiot_dir: data/raw/medbiot_csv
+  iot23_dir: data/raw/iot23
+  max_packets_per_family: 300000
+  subsample_chunk_size: 2500
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  public_ip_buckets: 256
+  sticky_device_labels: true
+
+windowing:
+  window_size: 5000
+  train_stride: 500
+  eval_stride: 5000  # Strictly non-overlapping for val and test
+  tbptt_interval: 50
+
+model:
+  memory_dims: [32, 64]
+  default_dim: 32
+  cell_type: gru
+  gossip_interval_secs: 5.0
+  gossip_freq_sweep_secs: [1.0, 3.0, 5.0, 10.0, 15.0]
+  gossip_max_memories: 8
+  max_gossip_per_interval: 200
+
+training:
+  epochs: 10
+  batch_windows: 32
+  lr: 0.005
+  grad_clip_norm: 1.0
+  max_train_windows_per_epoch: 128  # Randomly sampled from strict train-only strided windows per epoch
+
+security:
+  maf_layers: 4
+  maf_hidden_blocks: 2
+  maf_epochs: 15
+  maf_batch_size: 256
+  maf_lr: 0.001
+  forger_epochs: 15
+  forger_lr: 0.005
+  adaptive_lambdas: [0.0, 0.001, 0.01, 0.1, 0.5, 1.0, 5.0, 10.0]
+  pgd_steps: 200
+  pgd_lr: 0.05
+  salt_rotation_secs: 30.0
+  provenance_caps: [2, 4, 8]
+  overlay_nodes: 1000
+  overlay_k_values: [2, 3, 5]
+
+iot23_eval:
+  max_packets_per_capture: 100000
+  unseen_families:
+    HideAndSeek: [CTU-IoT-Malware-Capture-1-1.csv]
+    Hakai: [CTU-IoT-Malware-Capture-8-1.csv]
+    Muhstik: [CTU-IoT-Malware-Capture-3-1.csv]
+    Kenjiro: [CTU-IoT-Malware-Capture-33-1.csv]
+    Trojan: [CTU-IoT-Malware-Capture-42-1.csv]
+  cross_net_families:
+    Mirai: [CTU-IoT-Malware-Capture-34-1.csv, CTU-IoT-Malware-Capture-43-1.csv]
+    Gafgyt: [CTU-IoT-Malware-Capture-60-1.csv]
+    Torii: [CTU-IoT-Malware-Capture-20-1.csv, CTU-IoT-Malware-Capture-21-1.csv]
+  benign_captures:
+    Benign: [CTU-Honeypot-Capture-4-1.csv, CTU-Honeypot-Capture-5-1.csv]

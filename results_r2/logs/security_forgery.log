@@ -1,0 +1,32 @@
+[15:01:35] === SECURITY EVAL 1: MAF Forgery Detector vs Non-Adaptive & Adaptive Attackers ===
+[15:01:35]   Loading leakage-free Kitsune Metasoma D=32 checkpoint: /home/aleks/workspace/metasoma/results_r2/core_kitsune/ckpts/metasoma_gru_d32_seed42.pt
+[15:01:35]   Collecting genuine gossip embeddings from train and test splits...
+[15:01:37]   Collected train_mems=120000 (mal=1078), test_mems=29532 (mal=551)
+[15:02:00]   [Standard MLP Forger lam=0.0  ] cls_evade=1.0000 MAF_accept@2%HR=0.0000 Joint_ASR@2%HR=0.0000
+[15:02:00]   [Standard PGD Attack lam=0.0  ] cls_evade=1.0000 MAF_accept@2%HR=0.0000 Joint_ASR@2%HR=0.0000
+[15:02:00]   [Standard MLP Forger lam=0.001] cls_evade=1.0000 MAF_accept@2%HR=0.0000 Joint_ASR@2%HR=0.0000
+[15:02:01]   [Standard PGD Attack lam=0.001] cls_evade=0.6534 MAF_accept@2%HR=0.0036 Joint_ASR@2%HR=0.0018
+[15:02:01]   [Standard MLP Forger lam=0.01 ] cls_evade=0.0181 MAF_accept@2%HR=0.9927 Joint_ASR@2%HR=0.0109
+[15:02:02]   [Standard PGD Attack lam=0.01 ] cls_evade=0.4065 MAF_accept@2%HR=0.4120 Joint_ASR@2%HR=0.1869
+[15:02:02]   [Standard MLP Forger lam=0.1  ] cls_evade=0.0127 MAF_accept@2%HR=1.0000 Joint_ASR@2%HR=0.0127
+[15:02:03]   [Standard PGD Attack lam=0.1  ] cls_evade=0.3539 MAF_accept@2%HR=0.4011 Joint_ASR@2%HR=0.1470
+[15:02:03]   [Standard MLP Forger lam=0.5  ] cls_evade=0.0127 MAF_accept@2%HR=1.0000 Joint_ASR@2%HR=0.0127
+[15:02:03]   [Standard PGD Attack lam=0.5  ] cls_evade=0.3448 MAF_accept@2%HR=0.4047 Joint_ASR@2%HR=0.1397
+[15:02:04]   [Standard MLP Forger lam=1.0  ] cls_evade=0.0127 MAF_accept@2%HR=1.0000 Joint_ASR@2%HR=0.0127
+[15:02:04]   [Standard PGD Attack lam=1.0  ] cls_evade=0.3430 MAF_accept@2%HR=0.4047 Joint_ASR@2%HR=0.1289
+[15:02:05]   [Standard MLP Forger lam=5.0  ] cls_evade=0.0127 MAF_accept@2%HR=1.0000 Joint_ASR@2%HR=0.0127
+[15:02:05]   [Standard PGD Attack lam=5.0  ] cls_evade=0.3466 MAF_accept@2%HR=0.4047 Joint_ASR@2%HR=0.1379
+[15:02:06]   [Standard MLP Forger lam=10.0 ] cls_evade=0.0127 MAF_accept@2%HR=1.0000 Joint_ASR@2%HR=0.0127
+[15:02:06]   [Standard PGD Attack lam=10.0 ] cls_evade=0.3394 MAF_accept@2%HR=0.4029 Joint_ASR@2%HR=0.1270
+[15:02:06]   Training adversarially hardened sticky merger...
+[15:02:16]   [Hardened PGD Attack lam=0.0  ] cls_evade=0.3848 MAF_accept@2%HR=0.0000 Joint_ASR@2%HR=0.0000
+[15:02:16]   [Hardened PGD Attack lam=0.001] cls_evade=0.0799 MAF_accept@2%HR=0.0036 Joint_ASR@2%HR=0.0000
+[15:02:16]   [Hardened PGD Attack lam=0.01 ] cls_evade=0.0399 MAF_accept@2%HR=0.2341 Joint_ASR@2%HR=0.0091
+[15:02:17]   [Hardened PGD Attack lam=0.1  ] cls_evade=0.0000 MAF_accept@2%HR=0.4065 Joint_ASR@2%HR=0.0000
+[15:02:17]   [Hardened PGD Attack lam=0.5  ] cls_evade=0.0000 MAF_accept@2%HR=0.4083 Joint_ASR@2%HR=0.0000
+[15:02:18]   [Hardened PGD Attack lam=1.0  ] cls_evade=0.0000 MAF_accept@2%HR=0.4102 Joint_ASR@2%HR=0.0000
+[15:02:18]   [Hardened PGD Attack lam=5.0  ] cls_evade=0.0000 MAF_accept@2%HR=0.4156 Joint_ASR@2%HR=0.0000
+[15:02:19]   [Hardened PGD Attack lam=10.0 ] cls_evade=0.0000 MAF_accept@2%HR=0.4102 Joint_ASR@2%HR=0.0000
+[15:02:20]   [Hardened Clean Kitsune Test] PKT AUROC=0.7960 NMAL AUROC=0.7767 NATK AUROC=0.8283
+[15:02:20] Saved -> /home/aleks/workspace/metasoma/results_r2/security_forgery/results.json
+[15:02:20] === SECURITY EVAL COMPLETE ===

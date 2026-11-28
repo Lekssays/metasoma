@@ -1,0 +1,14 @@
+Host: x86_64 | CPU: x86_64 | RAM: 128032 MB | torch threads=1
+Micro-latencies (single-thread CPU):
+  updater_per_pkt       : mean=0.0432 ms  p50=0.0427  p95=0.0532  p99=0.0794
+  classifiers_per_pkt   : mean=0.0168 ms  p50=0.0163  p95=0.0205  p99=0.0304
+  total_pkt_pipeline    : mean=0.0600 ms  p50=0.0587  p95=0.0732  p99=0.1101
+  merger_batch8         : mean=0.0271 ms  p50=0.0261  p95=0.0303  p99=0.0348
+  maf_forgery_batch8    : mean=0.2292 ms  p50=0.2204  p95=0.2517  p99=0.2907
+  crypto_verify_pair    : mean=0.1571 ms  p50=0.1552  p95=0.1690  p99=0.1813
+TorchScript export total size: 483.29 KB ({'updater.pt': 73920, 'merger.pt': 30306, 'pkt_cls.pt': 3759, 'dev_cls.pt': 3667, 'forgery_maf.pt': 383238, 'total_bytes': 494890, 'total_kb': 483.29})
+Rate=  50 pkt/s (R=5): achieved=49.5±0.0 | CPU(1c)=3.24±0.09% | RSS=686.6±0.0MB | p99=0.931ms | bw=1330 B/s
+Rate= 100 pkt/s (R=5): achieved=98.9±0.0 | CPU(1c)=4.45±0.09% | RSS=686.6±0.0MB | p99=0.752ms | bw=1330 B/s
+Rate= 250 pkt/s (R=5): achieved=247.3±0.0 | CPU(1c)=7.72±0.11% | RSS=686.7±0.0MB | p99=0.500ms | bw=1330 B/s
+Rate= 500 pkt/s (R=5): achieved=494.7±0.0 | CPU(1c)=10.11±0.30% | RSS=686.8±0.0MB | p99=0.416ms | bw=1330 B/s
+Saved -> /home/aleks/workspace/metasoma/results_r2/system_benchmark/results.json

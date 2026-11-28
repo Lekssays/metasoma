@@ -14,8 +14,8 @@ import os
 import subprocess
 import sys
 
-PCAP_PATH = "/mnt/nvme0/iot_datasets/kitsune/Mirai_pcap.pcap"
-LABELS_PATH = "/mnt/nvme0/iot_datasets/kitsune/mirai_labels.csv"
+PCAP_PATH = os.environ.get("KITSUNE_PCAP_PATH", "data/raw_sources/kitsune/Mirai_pcap.pcap")
+LABELS_PATH = os.environ.get("KITSUNE_LABELS_PATH", "data/raw_sources/kitsune/mirai_labels.csv")
 OUTPUT_DIR = "data/raw/kitsune_csv"
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, "mirai.csv")
 

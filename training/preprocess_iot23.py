@@ -11,7 +11,7 @@ import os
 import sys
 from pathlib import Path
 
-RAW_INPUT_DIR = "/mnt/nvme0/iot_23_datasets_small"
+RAW_INPUT_DIR = os.environ.get("IOT23_RAW_DIR", "data/raw_sources/iot23")
 RAW_OUTPUT_DIR = "data/raw/iot23"
 
 # Cap per-capture to avoid memory issues on huge captures (50M+ lines)

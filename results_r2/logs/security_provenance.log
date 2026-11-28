@@ -1,0 +1,18 @@
+[16:28:18] === SECURITY EVAL 2: Provenance Proof Storage & Bandwidth Simulation ===
+[16:28:27]   [Provenance k=2 mode=unbounded  ] @300s: storage=  1107.5 KB/node | bw= 4.863 KB/s | proofs/mem= 11.40 | q>=2 cov=0.394
+[16:28:30]   [Provenance k=2 mode=dedup_ttl  ] @300s: storage=     5.8 KB/node | bw= 0.244 KB/s | proofs/mem=  1.15 | q>=2 cov=0.107
+[16:28:32]   [Provenance k=2 mode=bounded_B2 ] @300s: storage=     5.7 KB/node | bw= 0.238 KB/s | proofs/mem=  1.11 | q>=2 cov=0.107
+[16:28:35]   [Provenance k=2 mode=bounded_B4 ] @300s: storage=     5.8 KB/node | bw= 0.244 KB/s | proofs/mem=  1.15 | q>=2 cov=0.107
+[16:28:37]   [Provenance k=2 mode=bounded_B8 ] @300s: storage=     5.8 KB/node | bw= 0.244 KB/s | proofs/mem=  1.15 | q>=2 cov=0.107
+[16:28:47]   [Provenance k=3 mode=unbounded  ] @300s: storage=   798.0 KB/node | bw= 3.177 KB/s | proofs/mem=  7.54 | q>=2 cov=0.378
+[16:28:50]   [Provenance k=3 mode=dedup_ttl  ] @300s: storage=     7.4 KB/node | bw= 0.238 KB/s | proofs/mem=  1.09 | q>=2 cov=0.063
+[16:28:52]   [Provenance k=3 mode=bounded_B2 ] @300s: storage=     7.3 KB/node | bw= 0.235 KB/s | proofs/mem=  1.06 | q>=2 cov=0.063
+[16:28:55]   [Provenance k=3 mode=bounded_B4 ] @300s: storage=     7.4 KB/node | bw= 0.238 KB/s | proofs/mem=  1.09 | q>=2 cov=0.063
+[16:28:58]   [Provenance k=3 mode=bounded_B8 ] @300s: storage=     7.4 KB/node | bw= 0.238 KB/s | proofs/mem=  1.09 | q>=2 cov=0.063
+[16:29:10]   [Provenance k=5 mode=unbounded  ] @300s: storage=   786.6 KB/node | bw= 2.904 KB/s | proofs/mem=  6.77 | q>=2 cov=0.373
+[16:29:14]   [Provenance k=5 mode=dedup_ttl  ] @300s: storage=    10.2 KB/node | bw= 0.246 KB/s | proofs/mem=  1.05 | q>=2 cov=0.039
+[16:29:17]   [Provenance k=5 mode=bounded_B2 ] @300s: storage=    10.1 KB/node | bw= 0.245 KB/s | proofs/mem=  1.04 | q>=2 cov=0.039
+[16:29:21]   [Provenance k=5 mode=bounded_B4 ] @300s: storage=    10.2 KB/node | bw= 0.246 KB/s | proofs/mem=  1.05 | q>=2 cov=0.039
+[16:29:25]   [Provenance k=5 mode=bounded_B8 ] @300s: storage=    10.2 KB/node | bw= 0.246 KB/s | proofs/mem=  1.05 | q>=2 cov=0.039
+[16:29:25] Saved -> /home/aleks/workspace/metasoma/results_r2/security_provenance/results.json
+[16:29:25] === SECURITY EVAL COMPLETE ===

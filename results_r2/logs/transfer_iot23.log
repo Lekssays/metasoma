@@ -1,0 +1,46 @@
+[15:50:00] Running suite=transfer_iot23 on device=cuda:1 seeds=[42, 123, 456]
+[15:50:00] === SUITE: transfer_iot23 (Strict Zero-Shot Cross-Dataset Evaluation) ===
+[15:50:13]   IoT-23 HideAndSeek  [Unseen   ]: n=100,000 mal=0.5375 priv_ips=276
+[15:50:13]   IoT-23 Hakai        [Unseen   ]: n= 10,403 mal=0.7903 priv_ips=2
+[15:50:14]   IoT-23 Muhstik      [Unseen   ]: n=100,000 mal=0.9709 priv_ips=2
+[15:50:16]   IoT-23 Kenjiro      [Unseen   ]: n=100,000 mal=0.9747 priv_ips=2
+[15:50:16]   IoT-23 Trojan       [Unseen   ]: n=  4,426 mal=0.0014 priv_ips=2
+[15:50:18]   IoT-23 Mirai        [Cross-net]: n=100,000 mal=0.6764 priv_ips=3
+[15:50:19]   IoT-23 Gafgyt       [Cross-net]: n=100,000 mal=0.9950 priv_ips=2
+[15:50:19]   IoT-23 Torii        [Cross-net]: n=  6,495 mal=0.0046 priv_ips=4
+[15:50:19]   IoT-23 Benign       [Benign   ]: n=  1,715 mal=0.0000 priv_ips=15
+[15:50:19]   Loading existing leakage-free checkpoint: /home/aleks/workspace/metasoma/results_r2/indist_all/ckpts/metasoma_gru_d32_seed42.pt
+[15:50:35]   [IoT-23 seed=42] Benign PKT FPR=0.1216 (TNR=0.8784) | Pooled-Unseen+Ben PKT AUROC=0.8507 F1=0.9076 | Pooled-All PKT AUROC=0.7595
+[15:50:35]     HideAndSeek  [Unseen   ] PKT: AUROC=0.5646 AUPRC=0.6112 F1=0.7058 Prec=0.5484 Rec=0.9897 FPR=0.9419 thr=0.44 | NMAL F1=0.9962 AUROC=0.9990
+[15:50:35]     Hakai        [Unseen   ] PKT: AUROC=0.8887 AUPRC=0.9521 F1=0.8972 Prec=0.8140 Rec=0.9994 FPR=0.8540 thr=0.44 | NMAL F1=0.9939 AUROC=0.9989
+[15:50:35]     Muhstik      [Unseen   ] PKT: AUROC=0.7072 AUPRC=0.9849 F1=0.9850 Prec=0.9731 Rec=0.9971 FPR=0.9180 thr=0.44 | NMAL F1=0.9310 AUROC=0.9254
+[15:50:35]     Kenjiro      [Unseen   ] PKT: AUROC=0.5204 AUPRC=0.9757 F1=0.9872 Prec=0.9747 Rec=1.0000 FPR=1.0000 thr=0.44 | NMAL F1=0.6796 AUROC=0.6301
+[15:50:35]     Trojan       [Unseen   ] PKT: AUROC=0.9999 AUPRC=0.9444 F1=0.2143 Prec=0.1200 Rec=1.0000 FPR=0.0072 thr=0.44 | NMAL F1=0.8216 AUROC=0.8817
+[15:50:35]     Mirai        [Cross-net] PKT: AUROC=0.4717 AUPRC=0.6586 F1=0.8066 Prec=0.6771 Rec=0.9973 FPR=0.9909 thr=0.44 | NMAL F1=0.6731 AUROC=0.7163
+[15:50:35]     Gafgyt       [Cross-net] PKT: AUROC=0.9999 AUPRC=1.0000 F1=0.9994 Prec=0.9992 Rec=0.9996 FPR=0.1537 thr=0.44 | NMAL F1=0.6677 AUROC=0.7912
+[15:50:35]     Torii        [Cross-net] PKT: AUROC=0.9835 AUPRC=0.3611 F1=0.3896 Prec=0.3191 Rec=0.5000 FPR=0.0036 thr=0.44 | NMAL F1=0.5873 AUROC=0.5865
+[15:50:35]     Benign       [Benign   ] PKT: AUROC=  nan  AUPRC=  nan  F1=  nan  Prec=  nan  Rec=  nan  FPR=0.1216 thr=0.44 | NMAL F1=nan AUROC=nan
+[15:50:35]   Loading existing leakage-free checkpoint: /home/aleks/workspace/metasoma/results_r2/indist_all/ckpts/metasoma_gru_d32_seed123.pt
+[15:50:50]   [IoT-23 seed=123] Benign PKT FPR=0.0555 (TNR=0.9445) | Pooled-Unseen+Ben PKT AUROC=0.7729 F1=0.5185 | Pooled-All PKT AUROC=0.6744
+[15:50:50]     HideAndSeek  [Unseen   ] PKT: AUROC=0.7232 AUPRC=0.6883 F1=0.4037 Prec=0.6215 Rec=0.2989 FPR=0.2105 thr=0.38 | NMAL F1=0.9957 AUROC=0.9993
+[15:50:50]     Hakai        [Unseen   ] PKT: AUROC=0.9495 AUPRC=0.9680 F1=0.0093 Prec=0.5441 Rec=0.0047 FPR=0.0147 thr=0.38 | NMAL F1=0.9944 AUROC=0.9989
+[15:50:50]     Muhstik      [Unseen   ] PKT: AUROC=0.5212 AUPRC=0.9717 F1=0.4963 Prec=0.9688 Rec=0.3336 FPR=0.3577 thr=0.38 | NMAL F1=0.9310 AUROC=0.9089
+[15:50:50]     Kenjiro      [Unseen   ] PKT: AUROC=0.4896 AUPRC=0.9734 F1=0.6309 Prec=0.9740 Rec=0.4666 FPR=0.4797 thr=0.38 | NMAL F1=0.6796 AUROC=0.5407
+[15:50:50]     Trojan       [Unseen   ] PKT: AUROC=0.9881 AUPRC=0.0653 F1=0.0690 Prec=0.0385 Rec=0.3333 FPR=0.0082 thr=0.38 | NMAL F1=0.8165 AUROC=0.9989
+[15:50:50]     Mirai        [Cross-net] PKT: AUROC=0.5247 AUPRC=0.6856 F1=0.5799 Prec=0.7084 Rec=0.4909 FPR=0.4210 thr=0.38 | NMAL F1=0.6730 AUROC=0.5462
+[15:50:50]     Gafgyt       [Cross-net] PKT: AUROC=0.9018 AUPRC=0.9976 F1=0.0069 Prec=0.8772 Rec=0.0034 FPR=0.0958 thr=0.38 | NMAL F1=0.6672 AUROC=0.9326
+[15:50:50]     Torii        [Cross-net] PKT: AUROC=0.9845 AUPRC=0.1976 F1=0.1880 Prec=0.1264 Rec=0.3667 FPR=0.0085 thr=0.38 | NMAL F1=0.5841 AUROC=0.9683
+[15:50:50]     Benign       [Benign   ] PKT: AUROC=  nan  AUPRC=  nan  F1=  nan  Prec=  nan  Rec=  nan  FPR=0.0555 thr=0.38 | NMAL F1=nan AUROC=nan
+[15:50:50]   Loading existing leakage-free checkpoint: /home/aleks/workspace/metasoma/results_r2/indist_all/ckpts/metasoma_gru_d32_seed456.pt
+[15:51:05]   [IoT-23 seed=456] Benign PKT FPR=0.0685 (TNR=0.9315) | Pooled-Unseen+Ben PKT AUROC=0.7059 F1=0.4786 | Pooled-All PKT AUROC=0.6484
+[15:51:05]     HideAndSeek  [Unseen   ] PKT: AUROC=0.5935 AUPRC=0.5958 F1=0.3653 Prec=0.5446 Rec=0.2749 FPR=0.2656 thr=0.46 | NMAL F1=0.9969 AUROC=0.9999
+[15:51:05]     Hakai        [Unseen   ] PKT: AUROC=0.8560 AUPRC=0.9369 F1=0.0095 Prec=0.4691 Rec=0.0048 FPR=0.0204 thr=0.46 | NMAL F1=0.9941 AUROC=0.9969
+[15:51:05]     Muhstik      [Unseen   ] PKT: AUROC=0.6141 AUPRC=0.9774 F1=0.4924 Prec=0.9753 Rec=0.3294 FPR=0.2777 thr=0.46 | NMAL F1=0.9310 AUROC=0.9201
+[15:51:05]     Kenjiro      [Unseen   ] PKT: AUROC=0.4918 AUPRC=0.9737 F1=0.5606 Prec=0.9740 Rec=0.3936 FPR=0.4054 thr=0.46 | NMAL F1=0.6796 AUROC=0.5416
+[15:51:05]     Trojan       [Unseen   ] PKT: AUROC=0.9786 AUPRC=0.0245 F1=0.0000 Prec=0.0000 Rec=0.0000 FPR=0.0120 thr=0.46 | NMAL F1=0.9271 AUROC=0.9982
+[15:51:05]     Mirai        [Cross-net] PKT: AUROC=0.5247 AUPRC=0.6870 F1=0.5260 Prec=0.7120 Rec=0.4170 FPR=0.3514 thr=0.46 | NMAL F1=0.6730 AUROC=0.4597
+[15:51:05]     Gafgyt       [Cross-net] PKT: AUROC=0.9636 AUPRC=0.9992 F1=0.0078 Prec=0.9774 Rec=0.0039 FPR=0.0180 thr=0.46 | NMAL F1=0.6675 AUROC=0.4995
+[15:51:05]     Torii        [Cross-net] PKT: AUROC=0.8363 AUPRC=0.0628 F1=0.1158 Prec=0.0688 Rec=0.3667 FPR=0.0167 thr=0.46 | NMAL F1=0.9094 AUROC=0.9673
+[15:51:05]     Benign       [Benign   ] PKT: AUROC=  nan  AUPRC=  nan  F1=  nan  Prec=  nan  Rec=  nan  FPR=0.0685 thr=0.46 | NMAL F1=nan AUROC=nan
+[15:51:05] Saved -> /home/aleks/workspace/metasoma/results_r2/transfer_iot23/results.json
+[15:51:05] === SUITE COMPLETE ===

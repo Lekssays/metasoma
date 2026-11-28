@@ -1,0 +1,38 @@
+[13:42:25] Running suite=baselines_kitsune on device=cuda:0 seeds=[42, 123, 456]
+[13:42:25] === SUITE: baselines_kitsune (Core D=32,64 + Full Ablations + FL + Decentralized Baselines) ===
+[13:42:29]   [packet_only_mlp D=32 goss=0.0s seed=42] (2.8s, ep=9) PKT AUROC=0.6633 F1=0.6334 | NMAL AUROC=0.7417 F1=0.5464 | NATK AUROC=0.7207 F1=0.6097
+[13:42:31]   [packet_only_mlp D=32 goss=0.0s seed=123] (2.1s, ep=9) PKT AUROC=0.6630 F1=0.6334 | NMAL AUROC=0.7442 F1=0.5466 | NATK AUROC=0.7209 F1=0.6100
+[13:42:33]   [packet_only_mlp D=32 goss=0.0s seed=456] (2.1s, ep=9) PKT AUROC=0.6639 F1=0.6334 | NMAL AUROC=0.7445 F1=0.5467 | NATK AUROC=0.7224 F1=0.6095
+[13:44:15]   [local_only D=32 goss=0.0s seed=42] (101.9s, ep=7) PKT AUROC=0.8114 F1=0.6851 | NMAL AUROC=0.8107 F1=0.5873 | NATK AUROC=0.8435 F1=0.7282
+[13:45:59]   [local_only D=32 goss=0.0s seed=123] (103.0s, ep=9) PKT AUROC=0.8363 F1=0.7142 | NMAL AUROC=0.8231 F1=0.5939 | NATK AUROC=0.8603 F1=0.7503
+[13:47:38]   [local_only D=32 goss=0.0s seed=456] (99.5s, ep=9) PKT AUROC=0.8100 F1=0.6962 | NMAL AUROC=0.7746 F1=0.5645 | NATK AUROC=0.8410 F1=0.7231
+[13:49:19]   [metasoma_mean D=32 goss=5.0s seed=42] (100.4s, ep=9) PKT AUROC=0.7843 F1=0.6753 | NMAL AUROC=0.8192 F1=0.5879 | NATK AUROC=0.8226 F1=0.7003
+[13:51:08]   [metasoma_mean D=32 goss=5.0s seed=123] (109.3s, ep=9) PKT AUROC=0.8198 F1=0.7074 | NMAL AUROC=0.8218 F1=0.5915 | NATK AUROC=0.8412 F1=0.7332
+[13:52:45]   [metasoma_mean D=32 goss=5.0s seed=456] (97.5s, ep=9) PKT AUROC=0.8225 F1=0.7096 | NMAL AUROC=0.7848 F1=0.5718 | NATK AUROC=0.8504 F1=0.7520
+[13:54:30]   [metasoma_max D=32 goss=5.0s seed=42] (104.3s, ep=9) PKT AUROC=0.7868 F1=0.6864 | NMAL AUROC=0.8103 F1=0.5841 | NATK AUROC=0.8219 F1=0.6999
+[13:56:16]   [metasoma_max D=32 goss=5.0s seed=123] (106.3s, ep=9) PKT AUROC=0.8246 F1=0.7117 | NMAL AUROC=0.8292 F1=0.5912 | NATK AUROC=0.8420 F1=0.7381
+[13:58:03]   [metasoma_max D=32 goss=5.0s seed=456] (106.5s, ep=9) PKT AUROC=0.8140 F1=0.7011 | NMAL AUROC=0.7810 F1=0.5658 | NATK AUROC=0.8428 F1=0.7375
+[14:01:03]   [decentralized_voting D=32 goss=5.0s seed=42] (179.8s, ep=9) PKT AUROC=0.8306 F1=0.7010 | NMAL AUROC=0.8065 F1=0.5806 | NATK AUROC=0.8556 F1=0.7456
+[14:03:53]   [decentralized_voting D=32 goss=5.0s seed=123] (170.4s, ep=9) PKT AUROC=0.8328 F1=0.7126 | NMAL AUROC=0.8262 F1=0.5910 | NATK AUROC=0.8548 F1=0.7469
+[14:06:46]   [decentralized_voting D=32 goss=5.0s seed=456] (173.1s, ep=3) PKT AUROC=0.8090 F1=0.7005 | NMAL AUROC=0.7798 F1=0.5576 | NATK AUROC=0.8396 F1=0.7239
+[14:08:22]   [metasoma_gru D=32 goss=5.0s seed=42] (95.6s, ep=9) PKT AUROC=0.8357 F1=0.7131 | NMAL AUROC=0.8245 F1=0.5939 | NATK AUROC=0.8634 F1=0.7480
+[14:10:06]   [metasoma_gru D=32 goss=5.0s seed=123] (104.5s, ep=9) PKT AUROC=0.8429 F1=0.7177 | NMAL AUROC=0.8272 F1=0.5986 | NATK AUROC=0.8761 F1=0.7443
+[14:11:56]   [metasoma_gru D=32 goss=5.0s seed=456] (109.7s, ep=9) PKT AUROC=0.8323 F1=0.7117 | NMAL AUROC=0.8538 F1=0.6182 | NATK AUROC=0.8563 F1=0.7445
+[14:13:38]   [metasoma_gru D=64 goss=5.0s seed=42] (102.0s, ep=9) PKT AUROC=0.8335 F1=0.7128 | NMAL AUROC=0.8547 F1=0.6254 | NATK AUROC=0.8569 F1=0.7417
+[14:15:31]   [metasoma_gru D=64 goss=5.0s seed=123] (112.5s, ep=9) PKT AUROC=0.8465 F1=0.7258 | NMAL AUROC=0.8571 F1=0.6233 | NATK AUROC=0.8808 F1=0.7373
+[14:17:17]   [metasoma_gru D=64 goss=5.0s seed=456] (106.6s, ep=9) PKT AUROC=0.8455 F1=0.7188 | NMAL AUROC=0.8511 F1=0.6242 | NATK AUROC=0.8787 F1=0.7448
+[14:18:56]   [limnet D=32 goss=0.0s seed=42] (99.1s, ep=9) PKT AUROC=0.9546 F1=0.8703 | NMAL AUROC=0.8445 F1=0.6397 | NATK AUROC=0.9378 F1=0.8278
+[14:20:32]   [limnet D=32 goss=0.0s seed=123] (95.9s, ep=9) PKT AUROC=0.9162 F1=0.8089 | NMAL AUROC=0.8200 F1=0.6171 | NATK AUROC=0.9136 F1=0.7880
+[14:22:06]   [limnet D=32 goss=0.0s seed=456] (93.8s, ep=7) PKT AUROC=0.9834 F1=0.9393 | NMAL AUROC=0.8185 F1=0.6769 | NATK AUROC=0.9787 F1=0.8954
+[14:23:46]   [limnet D=64 goss=0.0s seed=42] (99.5s, ep=7) PKT AUROC=0.9847 F1=0.9311 | NMAL AUROC=0.9561 F1=0.8661 | NATK AUROC=0.9773 F1=0.8919
+[14:25:28]   [limnet D=64 goss=0.0s seed=123] (102.1s, ep=7) PKT AUROC=0.9748 F1=0.9175 | NMAL AUROC=0.9439 F1=0.8160 | NATK AUROC=0.9694 F1=0.8698
+[14:27:03]   [limnet D=64 goss=0.0s seed=456] (95.4s, ep=7) PKT AUROC=0.9517 F1=0.9093 | NMAL AUROC=0.9341 F1=0.8503 | NATK AUROC=0.9475 F1=0.8389
+[14:27:07]   [packet_only_rf seed=42] (3.3s) PKT AUROC=0.6672 F1=0.6334 | NMAL AUROC=0.7651 F1=0.5559 | NATK AUROC=0.7491 F1=0.6297
+[14:27:10]   [packet_only_rf seed=123] (3.3s) PKT AUROC=0.6672 F1=0.6334 | NMAL AUROC=0.7654 F1=0.5574 | NATK AUROC=0.7491 F1=0.6294
+[14:27:13]   [packet_only_rf seed=456] (3.2s) PKT AUROC=0.6675 F1=0.6334 | NMAL AUROC=0.7654 F1=0.5559 | NATK AUROC=0.7527 F1=0.6298
+[14:27:59]   [fedavg_local D=32 seed=42] (45.5s, rnd=9, comm=9.22MB) PKT AUROC=0.6544 F1=0.6334 | NMAL AUROC=0.7219 F1=0.5451 | NATK AUROC=0.7425 F1=0.6268
+[14:28:40]   [fedavg_local D=32 seed=123] (41.1s, rnd=4, comm=9.35MB) PKT AUROC=0.7010 F1=0.6345 | NMAL AUROC=0.7610 F1=0.5593 | NATK AUROC=0.5570 F1=0.5854
+[14:29:35]   [fedavg_local D=32 seed=456] (54.9s, rnd=6, comm=9.49MB) PKT AUROC=0.7432 F1=0.6647 | NMAL AUROC=0.7775 F1=0.5748 | NATK AUROC=0.7672 F1=0.6469
+[14:29:35] Saved -> /home/aleks/workspace/metasoma/results_r2/baselines_kitsune/results.json
+[14:29:35] Saved -> /home/aleks/workspace/metasoma/results_r2/core_kitsune/results.json
+[14:29:35] === SUITE COMPLETE ===
