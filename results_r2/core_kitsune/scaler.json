@@ -1,0 +1,20 @@
+{
+  "length_q10": 60.0,
+  "length_q50": 82.0,
+  "length_q90": 86.0,
+  "protocols": [
+    "bootp",
+    "dns",
+    "icmp",
+    "igmpv3",
+    "llmnr",
+    "mdns",
+    "nbns",
+    "ntp",
+    "smb",
+    "ssdp",
+    "tcp",
+    "telnet",
+    "udp"
+  ]
+}

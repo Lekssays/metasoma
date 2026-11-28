@@ -1,0 +1,919 @@
+{
+  "params": {
+    "N": 1000,
+    "T_salt_s": 30,
+    "gossip_interval_s": 5,
+    "num_send": 8,
+    "sim_duration_s": 300,
+    "mem_bytes_fp16_d32": 72,
+    "proof_bytes_ed25519": 192
+  },
+  "by_k": {
+    "2": {
+      "unbounded": {
+        "timeseries": [
+          {
+            "t_sec": 30,
+            "avg_storage_kb": 45.97,
+            "avg_bw_kbps": 2.118,
+            "avg_proofs_per_mem": 4.92,
+            "avg_known_subjects": 34.3,
+            "quorum_ge2_coverage": 0.1588
+          },
+          {
+            "t_sec": 60,
+            "avg_storage_kb": 129.54,
+            "avg_bw_kbps": 2.812,
+            "avg_proofs_per_mem": 6.66,
+            "avg_known_subjects": 72.5,
+            "quorum_ge2_coverage": 0.1842
+          },
+          {
+            "t_sec": 120,
+            "avg_storage_kb": 332.84,
+            "avg_bw_kbps": 3.421,
+            "avg_proofs_per_mem": 8.12,
+            "avg_known_subjects": 153.9,
+            "quorum_ge2_coverage": 0.2366
+          },
+          {
+            "t_sec": 180,
+            "avg_storage_kb": 563.98,
+            "avg_bw_kbps": 3.903,
+            "avg_proofs_per_mem": 9.18,
+            "avg_known_subjects": 231.4,
+            "quorum_ge2_coverage": 0.2913
+          },
+          {
+            "t_sec": 240,
+            "avg_storage_kb": 823.82,
+            "avg_bw_kbps": 4.292,
+            "avg_proofs_per_mem": 10.28,
+            "avg_known_subjects": 302.9,
+            "quorum_ge2_coverage": 0.3445
+          },
+          {
+            "t_sec": 300,
+            "avg_storage_kb": 1107.47,
+            "avg_bw_kbps": 4.863,
+            "avg_proofs_per_mem": 11.4,
+            "avg_known_subjects": 368.0,
+            "quorum_ge2_coverage": 0.3936
+          }
+        ],
+        "final_300s": {
+          "t_sec": 300,
+          "avg_storage_kb": 1107.47,
+          "avg_bw_kbps": 4.863,
+          "avg_proofs_per_mem": 11.4,
+          "avg_known_subjects": 368.0,
+          "quorum_ge2_coverage": 0.3936
+        }
+      },
+      "dedup_ttl": {
+        "timeseries": [
+          {
+            "t_sec": 30,
+            "avg_storage_kb": 10.45,
+            "avg_bw_kbps": 0.481,
+            "avg_proofs_per_mem": 1.25,
+            "avg_known_subjects": 34.3,
+            "quorum_ge2_coverage": 0.1588
+          },
+          {
+            "t_sec": 60,
+            "avg_storage_kb": 5.28,
+            "avg_bw_kbps": 0.232,
+            "avg_proofs_per_mem": 1.13,
+            "avg_known_subjects": 18.7,
+            "quorum_ge2_coverage": 0.0913
+          },
+          {
+            "t_sec": 120,
+            "avg_storage_kb": 5.81,
+            "avg_bw_kbps": 0.239,
+            "avg_proofs_per_mem": 1.16,
+            "avg_known_subjects": 20.2,
+            "quorum_ge2_coverage": 0.1119
+          },
+          {
+            "t_sec": 180,
+            "avg_storage_kb": 5.84,
+            "avg_bw_kbps": 0.241,
+            "avg_proofs_per_mem": 1.15,
+            "avg_known_subjects": 20.5,
+            "quorum_ge2_coverage": 0.1053
+          },
+          {
+            "t_sec": 240,
+            "avg_storage_kb": 5.91,
+            "avg_bw_kbps": 0.243,
+            "avg_proofs_per_mem": 1.15,
+            "avg_known_subjects": 20.6,
+            "quorum_ge2_coverage": 0.1059
+          },
+          {
+            "t_sec": 300,
+            "avg_storage_kb": 5.83,
+            "avg_bw_kbps": 0.244,
+            "avg_proofs_per_mem": 1.15,
+            "avg_known_subjects": 20.3,
+            "quorum_ge2_coverage": 0.107
+          }
+        ],
+        "final_300s": {
+          "t_sec": 300,
+          "avg_storage_kb": 5.83,
+          "avg_bw_kbps": 0.244,
+          "avg_proofs_per_mem": 1.15,
+          "avg_known_subjects": 20.3,
+          "quorum_ge2_coverage": 0.107
+        }
+      },
+      "bounded_B2": {
+        "timeseries": [
+          {
+            "t_sec": 30,
+            "avg_storage_kb": 9.87,
+            "avg_bw_kbps": 0.457,
+            "avg_proofs_per_mem": 1.16,
+            "avg_known_subjects": 34.3,
+            "quorum_ge2_coverage": 0.1588
+          },
+          {
+            "t_sec": 60,
+            "avg_storage_kb": 5.14,
+            "avg_bw_kbps": 0.228,
+            "avg_proofs_per_mem": 1.09,
+            "avg_known_subjects": 18.7,
+            "quorum_ge2_coverage": 0.0913
+          },
+          {
+            "t_sec": 120,
+            "avg_storage_kb": 5.63,
+            "avg_bw_kbps": 0.233,
+            "avg_proofs_per_mem": 1.11,
+            "avg_known_subjects": 20.2,
+            "quorum_ge2_coverage": 0.1119
+          },
+          {
+            "t_sec": 180,
+            "avg_storage_kb": 5.68,
+            "avg_bw_kbps": 0.236,
+            "avg_proofs_per_mem": 1.11,
+            "avg_known_subjects": 20.5,
+            "quorum_ge2_coverage": 0.1053
+          },
+          {
+            "t_sec": 240,
+            "avg_storage_kb": 5.72,
+            "avg_bw_kbps": 0.237,
+            "avg_proofs_per_mem": 1.11,
+            "avg_known_subjects": 20.6,
+            "quorum_ge2_coverage": 0.1059
+          },
+          {
+            "t_sec": 300,
+            "avg_storage_kb": 5.65,
+            "avg_bw_kbps": 0.238,
+            "avg_proofs_per_mem": 1.11,
+            "avg_known_subjects": 20.3,
+            "quorum_ge2_coverage": 0.107
+          }
+        ],
+        "final_300s": {
+          "t_sec": 300,
+          "avg_storage_kb": 5.65,
+          "avg_bw_kbps": 0.238,
+          "avg_proofs_per_mem": 1.11,
+          "avg_known_subjects": 20.3,
+          "quorum_ge2_coverage": 0.107
+        }
+      },
+      "bounded_B4": {
+        "timeseries": [
+          {
+            "t_sec": 30,
+            "avg_storage_kb": 10.38,
+            "avg_bw_kbps": 0.478,
+            "avg_proofs_per_mem": 1.24,
+            "avg_known_subjects": 34.3,
+            "quorum_ge2_coverage": 0.1588
+          },
+          {
+            "t_sec": 60,
+            "avg_storage_kb": 5.27,
+            "avg_bw_kbps": 0.232,
+            "avg_proofs_per_mem": 1.13,
+            "avg_known_subjects": 18.7,
+            "quorum_ge2_coverage": 0.0913
+          },
+          {
+            "t_sec": 120,
+            "avg_storage_kb": 5.8,
+            "avg_bw_kbps": 0.238,
+            "avg_proofs_per_mem": 1.16,
+            "avg_known_subjects": 20.2,
+            "quorum_ge2_coverage": 0.1119
+          },
+          {
+            "t_sec": 180,
+            "avg_storage_kb": 5.83,
+            "avg_bw_kbps": 0.241,
+            "avg_proofs_per_mem": 1.15,
+            "avg_known_subjects": 20.5,
+            "quorum_ge2_coverage": 0.1053
+          },
+          {
+            "t_sec": 240,
+            "avg_storage_kb": 5.89,
+            "avg_bw_kbps": 0.243,
+            "avg_proofs_per_mem": 1.15,
+            "avg_known_subjects": 20.6,
+            "quorum_ge2_coverage": 0.1059
+          },
+          {
+            "t_sec": 300,
+            "avg_storage_kb": 5.81,
+            "avg_bw_kbps": 0.244,
+            "avg_proofs_per_mem": 1.15,
+            "avg_known_subjects": 20.3,
+            "quorum_ge2_coverage": 0.107
+          }
+        ],
+        "final_300s": {
+          "t_sec": 300,
+          "avg_storage_kb": 5.81,
+          "avg_bw_kbps": 0.244,
+          "avg_proofs_per_mem": 1.15,
+          "avg_known_subjects": 20.3,
+          "quorum_ge2_coverage": 0.107
+        }
+      },
+      "bounded_B8": {
+        "timeseries": [
+          {
+            "t_sec": 30,
+            "avg_storage_kb": 10.45,
+            "avg_bw_kbps": 0.481,
+            "avg_proofs_per_mem": 1.25,
+            "avg_known_subjects": 34.3,
+            "quorum_ge2_coverage": 0.1588
+          },
+          {
+            "t_sec": 60,
+            "avg_storage_kb": 5.28,
+            "avg_bw_kbps": 0.232,
+            "avg_proofs_per_mem": 1.13,
+            "avg_known_subjects": 18.7,
+            "quorum_ge2_coverage": 0.0913
+          },
+          {
+            "t_sec": 120,
+            "avg_storage_kb": 5.81,
+            "avg_bw_kbps": 0.239,
+            "avg_proofs_per_mem": 1.16,
+            "avg_known_subjects": 20.2,
+            "quorum_ge2_coverage": 0.1119
+          },
+          {
+            "t_sec": 180,
+            "avg_storage_kb": 5.84,
+            "avg_bw_kbps": 0.241,
+            "avg_proofs_per_mem": 1.15,
+            "avg_known_subjects": 20.5,
+            "quorum_ge2_coverage": 0.1053
+          },
+          {
+            "t_sec": 240,
+            "avg_storage_kb": 5.91,
+            "avg_bw_kbps": 0.243,
+            "avg_proofs_per_mem": 1.15,
+            "avg_known_subjects": 20.6,
+            "quorum_ge2_coverage": 0.1059
+          },
+          {
+            "t_sec": 300,
+            "avg_storage_kb": 5.83,
+            "avg_bw_kbps": 0.244,
+            "avg_proofs_per_mem": 1.15,
+            "avg_known_subjects": 20.3,
+            "quorum_ge2_coverage": 0.107
+          }
+        ],
+        "final_300s": {
+          "t_sec": 300,
+          "avg_storage_kb": 5.83,
+          "avg_bw_kbps": 0.244,
+          "avg_proofs_per_mem": 1.15,
+          "avg_known_subjects": 20.3,
+          "quorum_ge2_coverage": 0.107
+        }
+      }
+    },
+    "3": {
+      "unbounded": {
+        "timeseries": [
+          {
+            "t_sec": 30,
+            "avg_storage_kb": 42.59,
+            "avg_bw_kbps": 1.489,
+            "avg_proofs_per_mem": 3.37,
+            "avg_known_subjects": 45.3,
+            "quorum_ge2_coverage": 0.1053
+          },
+          {
+            "t_sec": 60,
+            "avg_storage_kb": 105.16,
+            "avg_bw_kbps": 1.859,
+            "avg_proofs_per_mem": 4.3,
+            "avg_known_subjects": 89.1,
+            "quorum_ge2_coverage": 0.1377
+          },
+          {
+            "t_sec": 120,
+            "avg_storage_kb": 251.07,
+            "avg_bw_kbps": 2.301,
+            "avg_proofs_per_mem": 5.26,
+            "avg_known_subjects": 176.1,
+            "quorum_ge2_coverage": 0.2016
+          },
+          {
+            "t_sec": 180,
+            "avg_storage_kb": 415.94,
+            "avg_bw_kbps": 2.58,
+            "avg_proofs_per_mem": 6.02,
+            "avg_known_subjects": 256.5,
+            "quorum_ge2_coverage": 0.2639
+          },
+          {
+            "t_sec": 240,
+            "avg_storage_kb": 598.27,
+            "avg_bw_kbps": 2.888,
+            "avg_proofs_per_mem": 6.77,
+            "avg_known_subjects": 329.6,
+            "quorum_ge2_coverage": 0.3233
+          },
+          {
+            "t_sec": 300,
+            "avg_storage_kb": 798.01,
+            "avg_bw_kbps": 3.177,
+            "avg_proofs_per_mem": 7.54,
+            "avg_known_subjects": 396.4,
+            "quorum_ge2_coverage": 0.378
+          }
+        ],
+        "final_300s": {
+          "t_sec": 300,
+          "avg_storage_kb": 798.01,
+          "avg_bw_kbps": 3.177,
+          "avg_proofs_per_mem": 7.54,
+          "avg_known_subjects": 396.4,
+          "quorum_ge2_coverage": 0.378
+        }
+      },
+      "dedup_ttl": {
+        "timeseries": [
+          {
+            "t_sec": 30,
+            "avg_storage_kb": 13.04,
+            "avg_bw_kbps": 0.456,
+            "avg_proofs_per_mem": 1.16,
+            "avg_known_subjects": 45.3,
+            "quorum_ge2_coverage": 0.1053
+          },
+          {
+            "t_sec": 60,
+            "avg_storage_kb": 6.8,
+            "avg_bw_kbps": 0.232,
+            "avg_proofs_per_mem": 1.08,
+            "avg_known_subjects": 25.0,
+            "quorum_ge2_coverage": 0.0589
+          },
+          {
+            "t_sec": 120,
+            "avg_storage_kb": 7.49,
+            "avg_bw_kbps": 0.242,
+            "avg_proofs_per_mem": 1.09,
+            "avg_known_subjects": 27.3,
+            "quorum_ge2_coverage": 0.0652
+          },
+          {
+            "t_sec": 180,
+            "avg_storage_kb": 7.36,
+            "avg_bw_kbps": 0.233,
+            "avg_proofs_per_mem": 1.09,
+            "avg_known_subjects": 26.9,
+            "quorum_ge2_coverage": 0.0638
+          },
+          {
+            "t_sec": 240,
+            "avg_storage_kb": 7.47,
+            "avg_bw_kbps": 0.237,
+            "avg_proofs_per_mem": 1.09,
+            "avg_known_subjects": 27.2,
+            "quorum_ge2_coverage": 0.0647
+          },
+          {
+            "t_sec": 300,
+            "avg_storage_kb": 7.42,
+            "avg_bw_kbps": 0.238,
+            "avg_proofs_per_mem": 1.09,
+            "avg_known_subjects": 27.1,
+            "quorum_ge2_coverage": 0.0628
+          }
+        ],
+        "final_300s": {
+          "t_sec": 300,
+          "avg_storage_kb": 7.42,
+          "avg_bw_kbps": 0.238,
+          "avg_proofs_per_mem": 1.09,
+          "avg_known_subjects": 27.1,
+          "quorum_ge2_coverage": 0.0628
+        }
+      },
+      "bounded_B2": {
+        "timeseries": [
+          {
+            "t_sec": 30,
+            "avg_storage_kb": 12.57,
+            "avg_bw_kbps": 0.442,
+            "avg_proofs_per_mem": 1.11,
+            "avg_known_subjects": 45.3,
+            "quorum_ge2_coverage": 0.1053
+          },
+          {
+            "t_sec": 60,
+            "avg_storage_kb": 6.71,
+            "avg_bw_kbps": 0.23,
+            "avg_proofs_per_mem": 1.06,
+            "avg_known_subjects": 25.0,
+            "quorum_ge2_coverage": 0.0589
+          },
+          {
+            "t_sec": 120,
+            "avg_storage_kb": 7.38,
+            "avg_bw_kbps": 0.239,
+            "avg_proofs_per_mem": 1.07,
+            "avg_known_subjects": 27.3,
+            "quorum_ge2_coverage": 0.0652
+          },
+          {
+            "t_sec": 180,
+            "avg_storage_kb": 7.25,
+            "avg_bw_kbps": 0.23,
+            "avg_proofs_per_mem": 1.06,
+            "avg_known_subjects": 26.9,
+            "quorum_ge2_coverage": 0.0638
+          },
+          {
+            "t_sec": 240,
+            "avg_storage_kb": 7.35,
+            "avg_bw_kbps": 0.234,
+            "avg_proofs_per_mem": 1.06,
+            "avg_known_subjects": 27.2,
+            "quorum_ge2_coverage": 0.0647
+          },
+          {
+            "t_sec": 300,
+            "avg_storage_kb": 7.3,
+            "avg_bw_kbps": 0.235,
+            "avg_proofs_per_mem": 1.06,
+            "avg_known_subjects": 27.1,
+            "quorum_ge2_coverage": 0.0628
+          }
+        ],
+        "final_300s": {
+          "t_sec": 300,
+          "avg_storage_kb": 7.3,
+          "avg_bw_kbps": 0.235,
+          "avg_proofs_per_mem": 1.06,
+          "avg_known_subjects": 27.1,
+          "quorum_ge2_coverage": 0.0628
+        }
+      },
+      "bounded_B4": {
+        "timeseries": [
+          {
+            "t_sec": 30,
+            "avg_storage_kb": 12.99,
+            "avg_bw_kbps": 0.454,
+            "avg_proofs_per_mem": 1.15,
+            "avg_known_subjects": 45.3,
+            "quorum_ge2_coverage": 0.1053
+          },
+          {
+            "t_sec": 60,
+            "avg_storage_kb": 6.8,
+            "avg_bw_kbps": 0.232,
+            "avg_proofs_per_mem": 1.08,
+            "avg_known_subjects": 25.0,
+            "quorum_ge2_coverage": 0.0589
+          },
+          {
+            "t_sec": 120,
+            "avg_storage_kb": 7.48,
+            "avg_bw_kbps": 0.242,
+            "avg_proofs_per_mem": 1.09,
+            "avg_known_subjects": 27.3,
+            "quorum_ge2_coverage": 0.0652
+          },
+          {
+            "t_sec": 180,
+            "avg_storage_kb": 7.35,
+            "avg_bw_kbps": 0.233,
+            "avg_proofs_per_mem": 1.09,
+            "avg_known_subjects": 26.9,
+            "quorum_ge2_coverage": 0.0638
+          },
+          {
+            "t_sec": 240,
+            "avg_storage_kb": 7.47,
+            "avg_bw_kbps": 0.237,
+            "avg_proofs_per_mem": 1.09,
+            "avg_known_subjects": 27.2,
+            "quorum_ge2_coverage": 0.0647
+          },
+          {
+            "t_sec": 300,
+            "avg_storage_kb": 7.41,
+            "avg_bw_kbps": 0.238,
+            "avg_proofs_per_mem": 1.09,
+            "avg_known_subjects": 27.1,
+            "quorum_ge2_coverage": 0.0628
+          }
+        ],
+        "final_300s": {
+          "t_sec": 300,
+          "avg_storage_kb": 7.41,
+          "avg_bw_kbps": 0.238,
+          "avg_proofs_per_mem": 1.09,
+          "avg_known_subjects": 27.1,
+          "quorum_ge2_coverage": 0.0628
+        }
+      },
+      "bounded_B8": {
+        "timeseries": [
+          {
+            "t_sec": 30,
+            "avg_storage_kb": 13.04,
+            "avg_bw_kbps": 0.456,
+            "avg_proofs_per_mem": 1.16,
+            "avg_known_subjects": 45.3,
+            "quorum_ge2_coverage": 0.1053
+          },
+          {
+            "t_sec": 60,
+            "avg_storage_kb": 6.8,
+            "avg_bw_kbps": 0.232,
+            "avg_proofs_per_mem": 1.08,
+            "avg_known_subjects": 25.0,
+            "quorum_ge2_coverage": 0.0589
+          },
+          {
+            "t_sec": 120,
+            "avg_storage_kb": 7.49,
+            "avg_bw_kbps": 0.242,
+            "avg_proofs_per_mem": 1.09,
+            "avg_known_subjects": 27.3,
+            "quorum_ge2_coverage": 0.0652
+          },
+          {
+            "t_sec": 180,
+            "avg_storage_kb": 7.36,
+            "avg_bw_kbps": 0.233,
+            "avg_proofs_per_mem": 1.09,
+            "avg_known_subjects": 26.9,
+            "quorum_ge2_coverage": 0.0638
+          },
+          {
+            "t_sec": 240,
+            "avg_storage_kb": 7.47,
+            "avg_bw_kbps": 0.237,
+            "avg_proofs_per_mem": 1.09,
+            "avg_known_subjects": 27.2,
+            "quorum_ge2_coverage": 0.0647
+          },
+          {
+            "t_sec": 300,
+            "avg_storage_kb": 7.42,
+            "avg_bw_kbps": 0.238,
+            "avg_proofs_per_mem": 1.09,
+            "avg_known_subjects": 27.1,
+            "quorum_ge2_coverage": 0.0628
+          }
+        ],
+        "final_300s": {
+          "t_sec": 300,
+          "avg_storage_kb": 7.42,
+          "avg_bw_kbps": 0.238,
+          "avg_proofs_per_mem": 1.09,
+          "avg_known_subjects": 27.1,
+          "quorum_ge2_coverage": 0.0628
+        }
+      }
+    },
+    "5": {
+      "unbounded": {
+        "timeseries": [
+          {
+            "t_sec": 30,
+            "avg_storage_kb": 48.51,
+            "avg_bw_kbps": 1.291,
+            "avg_proofs_per_mem": 2.89,
+            "avg_known_subjects": 59.4,
+            "quorum_ge2_coverage": 0.0701
+          },
+          {
+            "t_sec": 60,
+            "avg_storage_kb": 111.15,
+            "avg_bw_kbps": 1.607,
+            "avg_proofs_per_mem": 3.68,
+            "avg_known_subjects": 109.0,
+            "quorum_ge2_coverage": 0.1081
+          },
+          {
+            "t_sec": 120,
+            "avg_storage_kb": 254.41,
+            "avg_bw_kbps": 1.992,
+            "avg_proofs_per_mem": 4.58,
+            "avg_known_subjects": 203.4,
+            "quorum_ge2_coverage": 0.18
+          },
+          {
+            "t_sec": 180,
+            "avg_storage_kb": 415.12,
+            "avg_bw_kbps": 2.282,
+            "avg_proofs_per_mem": 5.31,
+            "avg_known_subjects": 288.6,
+            "quorum_ge2_coverage": 0.2498
+          },
+          {
+            "t_sec": 240,
+            "avg_storage_kb": 592.34,
+            "avg_bw_kbps": 2.582,
+            "avg_proofs_per_mem": 6.02,
+            "avg_known_subjects": 364.9,
+            "quorum_ge2_coverage": 0.3138
+          },
+          {
+            "t_sec": 300,
+            "avg_storage_kb": 786.58,
+            "avg_bw_kbps": 2.904,
+            "avg_proofs_per_mem": 6.77,
+            "avg_known_subjects": 433.4,
+            "quorum_ge2_coverage": 0.3727
+          }
+        ],
+        "final_300s": {
+          "t_sec": 300,
+          "avg_storage_kb": 786.58,
+          "avg_bw_kbps": 2.904,
+          "avg_proofs_per_mem": 6.77,
+          "avg_known_subjects": 433.4,
+          "quorum_ge2_coverage": 0.3727
+        }
+      },
+      "dedup_ttl": {
+        "timeseries": [
+          {
+            "t_sec": 30,
+            "avg_storage_kb": 16.4,
+            "avg_bw_kbps": 0.436,
+            "avg_proofs_per_mem": 1.1,
+            "avg_known_subjects": 59.4,
+            "quorum_ge2_coverage": 0.0701
+          },
+          {
+            "t_sec": 60,
+            "avg_storage_kb": 9.4,
+            "avg_bw_kbps": 0.24,
+            "avg_proofs_per_mem": 1.04,
+            "avg_known_subjects": 35.4,
+            "quorum_ge2_coverage": 0.035
+          },
+          {
+            "t_sec": 120,
+            "avg_storage_kb": 10.14,
+            "avg_bw_kbps": 0.241,
+            "avg_proofs_per_mem": 1.05,
+            "avg_known_subjects": 38.0,
+            "quorum_ge2_coverage": 0.0381
+          },
+          {
+            "t_sec": 180,
+            "avg_storage_kb": 10.11,
+            "avg_bw_kbps": 0.243,
+            "avg_proofs_per_mem": 1.05,
+            "avg_known_subjects": 37.9,
+            "quorum_ge2_coverage": 0.0391
+          },
+          {
+            "t_sec": 240,
+            "avg_storage_kb": 10.14,
+            "avg_bw_kbps": 0.244,
+            "avg_proofs_per_mem": 1.05,
+            "avg_known_subjects": 38.0,
+            "quorum_ge2_coverage": 0.0404
+          },
+          {
+            "t_sec": 300,
+            "avg_storage_kb": 10.2,
+            "avg_bw_kbps": 0.246,
+            "avg_proofs_per_mem": 1.05,
+            "avg_known_subjects": 38.2,
+            "quorum_ge2_coverage": 0.0391
+          }
+        ],
+        "final_300s": {
+          "t_sec": 300,
+          "avg_storage_kb": 10.2,
+          "avg_bw_kbps": 0.246,
+          "avg_proofs_per_mem": 1.05,
+          "avg_known_subjects": 38.2,
+          "quorum_ge2_coverage": 0.0391
+        }
+      },
+      "bounded_B2": {
+        "timeseries": [
+          {
+            "t_sec": 30,
+            "avg_storage_kb": 16.1,
+            "avg_bw_kbps": 0.43,
+            "avg_proofs_per_mem": 1.07,
+            "avg_known_subjects": 59.4,
+            "quorum_ge2_coverage": 0.0701
+          },
+          {
+            "t_sec": 60,
+            "avg_storage_kb": 9.35,
+            "avg_bw_kbps": 0.239,
+            "avg_proofs_per_mem": 1.04,
+            "avg_known_subjects": 35.4,
+            "quorum_ge2_coverage": 0.035
+          },
+          {
+            "t_sec": 120,
+            "avg_storage_kb": 10.08,
+            "avg_bw_kbps": 0.24,
+            "avg_proofs_per_mem": 1.04,
+            "avg_known_subjects": 38.0,
+            "quorum_ge2_coverage": 0.0381
+          },
+          {
+            "t_sec": 180,
+            "avg_storage_kb": 10.04,
+            "avg_bw_kbps": 0.241,
+            "avg_proofs_per_mem": 1.04,
+            "avg_known_subjects": 37.9,
+            "quorum_ge2_coverage": 0.0391
+          },
+          {
+            "t_sec": 240,
+            "avg_storage_kb": 10.08,
+            "avg_bw_kbps": 0.243,
+            "avg_proofs_per_mem": 1.04,
+            "avg_known_subjects": 38.0,
+            "quorum_ge2_coverage": 0.0404
+          },
+          {
+            "t_sec": 300,
+            "avg_storage_kb": 10.12,
+            "avg_bw_kbps": 0.245,
+            "avg_proofs_per_mem": 1.04,
+            "avg_known_subjects": 38.2,
+            "quorum_ge2_coverage": 0.0391
+          }
+        ],
+        "final_300s": {
+          "t_sec": 300,
+          "avg_storage_kb": 10.12,
+          "avg_bw_kbps": 0.245,
+          "avg_proofs_per_mem": 1.04,
+          "avg_known_subjects": 38.2,
+          "quorum_ge2_coverage": 0.0391
+        }
+      },
+      "bounded_B4": {
+        "timeseries": [
+          {
+            "t_sec": 30,
+            "avg_storage_kb": 16.37,
+            "avg_bw_kbps": 0.436,
+            "avg_proofs_per_mem": 1.09,
+            "avg_known_subjects": 59.4,
+            "quorum_ge2_coverage": 0.0701
+          },
+          {
+            "t_sec": 60,
+            "avg_storage_kb": 9.4,
+            "avg_bw_kbps": 0.24,
+            "avg_proofs_per_mem": 1.04,
+            "avg_known_subjects": 35.4,
+            "quorum_ge2_coverage": 0.035
+          },
+          {
+            "t_sec": 120,
+            "avg_storage_kb": 10.14,
+            "avg_bw_kbps": 0.241,
+            "avg_proofs_per_mem": 1.05,
+            "avg_known_subjects": 38.0,
+            "quorum_ge2_coverage": 0.0381
+          },
+          {
+            "t_sec": 180,
+            "avg_storage_kb": 10.1,
+            "avg_bw_kbps": 0.243,
+            "avg_proofs_per_mem": 1.05,
+            "avg_known_subjects": 37.9,
+            "quorum_ge2_coverage": 0.0391
+          },
+          {
+            "t_sec": 240,
+            "avg_storage_kb": 10.14,
+            "avg_bw_kbps": 0.244,
+            "avg_proofs_per_mem": 1.05,
+            "avg_known_subjects": 38.0,
+            "quorum_ge2_coverage": 0.0404
+          },
+          {
+            "t_sec": 300,
+            "avg_storage_kb": 10.2,
+            "avg_bw_kbps": 0.246,
+            "avg_proofs_per_mem": 1.05,
+            "avg_known_subjects": 38.2,
+            "quorum_ge2_coverage": 0.0391
+          }
+        ],
+        "final_300s": {
+          "t_sec": 300,
+          "avg_storage_kb": 10.2,
+          "avg_bw_kbps": 0.246,
+          "avg_proofs_per_mem": 1.05,
+          "avg_known_subjects": 38.2,
+          "quorum_ge2_coverage": 0.0391
+        }
+      },
+      "bounded_B8": {
+        "timeseries": [
+          {
+            "t_sec": 30,
+            "avg_storage_kb": 16.4,
+            "avg_bw_kbps": 0.436,
+            "avg_proofs_per_mem": 1.1,
+            "avg_known_subjects": 59.4,
+            "quorum_ge2_coverage": 0.0701
+          },
+          {
+            "t_sec": 60,
+            "avg_storage_kb": 9.4,
+            "avg_bw_kbps": 0.24,
+            "avg_proofs_per_mem": 1.04,
+            "avg_known_subjects": 35.4,
+            "quorum_ge2_coverage": 0.035
+          },
+          {
+            "t_sec": 120,
+            "avg_storage_kb": 10.14,
+            "avg_bw_kbps": 0.241,
+            "avg_proofs_per_mem": 1.05,
+            "avg_known_subjects": 38.0,
+            "quorum_ge2_coverage": 0.0381
+          },
+          {
+            "t_sec": 180,
+            "avg_storage_kb": 10.11,
+            "avg_bw_kbps": 0.243,
+            "avg_proofs_per_mem": 1.05,
+            "avg_known_subjects": 37.9,
+            "quorum_ge2_coverage": 0.0391
+          },
+          {
+            "t_sec": 240,
+            "avg_storage_kb": 10.14,
+            "avg_bw_kbps": 0.244,
+            "avg_proofs_per_mem": 1.05,
+            "avg_known_subjects": 38.0,
+            "quorum_ge2_coverage": 0.0404
+          },
+          {
+            "t_sec": 300,
+            "avg_storage_kb": 10.2,
+            "avg_bw_kbps": 0.246,
+            "avg_proofs_per_mem": 1.05,
+            "avg_known_subjects": 38.2,
+            "quorum_ge2_coverage": 0.0391
+          }
+        ],
+        "final_300s": {
+          "t_sec": 300,
+          "avg_storage_kb": 10.2,
+          "avg_bw_kbps": 0.246,
+          "avg_proofs_per_mem": 1.05,
+          "avg_known_subjects": 38.2,
+          "quorum_ge2_coverage": 0.0391
+        }
+      }
+    }
+  }
+}

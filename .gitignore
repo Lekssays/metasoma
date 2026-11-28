@@ -169,6 +169,9 @@ wandb/
 # Experiment run logs (verbose training output)
 runs/**/*.log
 
+# Keep all archived R2 experiment logs for ACM TOPS reproducibility
+!results_r2/logs/*.log
+
 # Keep only the model checkpoints and final metrics in runs/
 # (best_model.pt and results.json are tracked; everything else is not)
 runs/**/*.json.bak

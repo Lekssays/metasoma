@@ -11,7 +11,7 @@ import os
 import subprocess
 import sys
 
-PCAP_DIR = "/mnt/nvme0/iot_datasets/medbiot"
+PCAP_DIR = os.environ.get("MEDBIOT_PCAP_DIR", "data/raw_sources/medbiot")
 OUTPUT_DIR = "data/raw/medbiot_csv"
 
 # Each pcap maps to a botnet family and traffic type
