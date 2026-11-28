@@ -38,6 +38,10 @@ plt.rcParams.update({
     "ytick.right": True,
     "axes.linewidth": 0.8,
     "font.size": 9.5,
+    "axes.titlesize": 9.5,
+    "axes.labelsize": 9.5,
+    "xtick.labelsize": 8.5,
+    "ytick.labelsize": 8.5,
 })
 
 
@@ -95,24 +99,24 @@ def generate_provenance_figure(prov_data: Dict, fig_dirs) -> None:
         ("bounded_B4", "Dedup + TTL + $B_{\\max}=4$", "-.", "#009E73", "^"),
         ("bounded_B2", "Dedup + TTL + $B_{\\max}=2$", ":", "#CC79A7", "d"),
     ]
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 2.9))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 2.85))
     for key, label, ls, col, mk in modes:
         ts = k3[key]["timeseries"]
         t_vals = [x["t_sec"] for x in ts]
         stor = [x["avg_storage_kb"] for x in ts]
         bw = [x["avg_bw_kbps"] for x in ts]
-        ax1.semilogy(t_vals, stor, linestyle=ls, color=col, marker=mk, markersize=4, linewidth=1.5, label=label)
-        ax2.semilogy(t_vals, bw, linestyle=ls, color=col, marker=mk, markersize=4, linewidth=1.5, label=label)
+        ax1.semilogy(t_vals, stor, linestyle=ls, color=col, marker=mk, markersize=4.0, linewidth=1.5, label=label)
+        ax2.semilogy(t_vals, bw, linestyle=ls, color=col, marker=mk, markersize=4.0, linewidth=1.5, label=label)
 
     ax1.set_xlabel("Elapsed time (s)")
     ax1.set_ylabel("Provenance storage (KB / node)")
-    ax1.set_title("Per-Node Storage ($N=1000, k=3$)", fontsize=9.5)
-    ax1.legend(fontsize=6.8, frameon=True, facecolor="white", framealpha=1.0, edgecolor="none", loc="center right")
+    ax1.set_title("Per-Node Storage ($N=1000, k=3$)")
+    ax1.legend(fontsize=6.8, frameon=True, facecolor="white", framealpha=1.0, edgecolor="0.82", fancybox=False, loc="center right")
 
     ax2.set_xlabel("Elapsed time (s)")
     ax2.set_ylabel("Gossip bandwidth (KB/s / node)")
-    ax2.set_title("Gossip Bandwidth Overhead ($N=1000, k=3$)", fontsize=9.5)
-    ax2.legend(fontsize=6.8, frameon=True, facecolor="white", framealpha=1.0, edgecolor="none", loc="center right")
+    ax2.set_title("Gossip Bandwidth Overhead ($N=1000, k=3$)")
+    ax2.legend(fontsize=6.8, frameon=True, facecolor="white", framealpha=1.0, edgecolor="0.82", fancybox=False, loc="center right")
 
     fig.tight_layout()
     for d in fig_dirs:
@@ -130,7 +134,7 @@ def generate_gossip_freq_figure(gf_data: Dict, fig_dirs) -> None:
     xs = [1, 3, 5, 10, 15]
     tags = [f"gossip_{x}s" for x in xs]
 
-    fig, ax = plt.subplots(figsize=(5.2, 3.1))
+    fig, ax = plt.subplots(figsize=(4.8, 2.85))
     # Okabe-Ito palette + lighter opaque reference colors (no EPS transparency warning)
     specs = [
         ("pkt", "Packet malicious (PKT)", "-", "#0072B2", "#8FBFE0", "o"),
@@ -141,7 +145,7 @@ def generate_gossip_freq_figure(gf_data: Dict, fig_dirs) -> None:
         means = [summ[t]["macro"][task]["auroc"]["mean"] * 100.0 for t in tags]
         stds = [summ[t]["macro"][task]["auroc"]["std"] * 100.0 for t in tags]
         ax.errorbar(xs, means, yerr=stds, linestyle=ls, color=col, marker=mk,
-                    markersize=5, capsize=3, linewidth=1.5, label=label)
+                    markersize=4.5, capsize=3, linewidth=1.5, label=label)
         if "no_gossip" in summ:
             ng = summ["no_gossip"]["macro"][task]["auroc"]["mean"] * 100.0
             ax.axhline(ng, linestyle=":", color=ref_col, linewidth=1.1)
@@ -150,8 +154,8 @@ def generate_gossip_freq_figure(gf_data: Dict, fig_dirs) -> None:
     ax.set_ylabel("AUROC (%)")
     ax.set_xticks(xs)
     ax.set_ylim(79.7, 88.1)
-    ax.set_title("Detection AUROC vs. Gossip Interval (Kitsune, 3 seeds)", fontsize=9.5)
-    ax.legend(fontsize=7.3, frameon=True, facecolor="white", framealpha=1.0, edgecolor="0.82", loc="lower left")
+    ax.set_title("Detection AUROC vs. Gossip Interval (Kitsune)")
+    ax.legend(fontsize=7.0, frameon=True, facecolor="white", framealpha=1.0, edgecolor="0.82", fancybox=False, loc="lower left")
     fig.tight_layout()
     for d in fig_dirs:
         os.makedirs(d, exist_ok=True)
@@ -169,7 +173,7 @@ def generate_forgery_figure(fg_data: Dict, fig_dirs) -> None:
     pgd = fg_data["pgd_attacker"]
     hard = fg_data["hardened_pgd_attacker"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.0))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 2.85))
 
     best_pgd_lam = max(lambdas, key=lambda l: pgd[str(l)]["operating_points"]["hr_2pct"]["joint_attack_success_rate"])
     best_mlp_lam = max(lambdas, key=lambda l: mlp[str(l)]["operating_points"]["hr_2pct"]["joint_attack_success_rate"])
@@ -187,26 +191,26 @@ def generate_forgery_figure(fg_data: Dict, fig_dirs) -> None:
 
     ax1.set_xlabel("Honest memory rejection rate (%)")
     ax1.set_ylabel("Joint attack success rate (%)")
-    ax1.set_title("Forgery Defense Trade-off", fontsize=9.5)
+    ax1.set_title("Forgery Defense Trade-off")
     ax1.set_xlim(0, 15)
     ax1.set_ylim(-1.5, 45)
-    ax1.legend(fontsize=6.5, frameon=True, facecolor="white", framealpha=1.0, edgecolor="none", loc="upper right")
+    ax1.legend(fontsize=6.5, frameon=True, facecolor="white", framealpha=1.0, edgecolor="0.82", fancybox=False, loc="upper right")
 
     x_pos = np.arange(len(lambdas))
     asr_mlp = [mlp[str(l)]["operating_points"]["hr_2pct"]["joint_attack_success_rate"] * 100.0 for l in lambdas]
     asr_pgd = [pgd[str(l)]["operating_points"]["hr_2pct"]["joint_attack_success_rate"] * 100.0 for l in lambdas]
     asr_hard = [hard[str(l)]["operating_points"]["hr_2pct"]["joint_attack_success_rate"] * 100.0 for l in lambdas]
 
-    ax2.plot(x_pos, asr_mlp, "--o", color="#E69F00", markersize=4, linewidth=1.5, label="Adaptive MLP (std. merger)")
-    ax2.plot(x_pos, asr_pgd, "-s", color="#D55E00", markersize=4, linewidth=1.5, label="Adaptive PGD (std. merger)")
-    ax2.plot(x_pos, asr_hard, "-.^", color="#009E73", markersize=4, linewidth=1.5, label="Adaptive PGD (hardened merger)")
+    ax2.plot(x_pos, asr_mlp, "--o", color="#E69F00", markersize=4.0, linewidth=1.5, label="Adaptive MLP (std. merger)")
+    ax2.plot(x_pos, asr_pgd, "-s", color="#D55E00", markersize=4.0, linewidth=1.5, label="Adaptive PGD (std. merger)")
+    ax2.plot(x_pos, asr_hard, "-.^", color="#009E73", markersize=4.0, linewidth=1.5, label="Adaptive PGD (hardened merger)")
     ax2.set_xticks(x_pos)
-    ax2.set_xticklabels([str(l) for l in lambdas], fontsize=7.5, rotation=30)
+    ax2.set_xticklabels([str(l) for l in lambdas], fontsize=7.8, rotation=30)
     ax2.set_xlabel("Adaptive density weight $\\lambda$")
     ax2.set_ylabel("Joint ASR at 2% honest rej. (%)")
-    ax2.set_title("White-Box Adaptive Forgery Sweep", fontsize=9.5)
-    ax2.set_ylim(-1.0, 26)
-    ax2.legend(fontsize=6.5, frameon=True, facecolor="white", framealpha=1.0, edgecolor="none", loc="upper left")
+    ax2.set_title("White-Box Adaptive Forgery Sweep")
+    ax2.set_ylim(-1.0, 29.5)
+    ax2.legend(fontsize=6.5, frameon=True, facecolor="white", framealpha=1.0, edgecolor="0.82", fancybox=False, loc="upper left")
 
     fig.tight_layout()
     for d in fig_dirs:
