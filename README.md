@@ -1,11 +1,13 @@
 # Metasoma: Decentralized and Collaborative Early-Stage Detection of IoT Botnets
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25729655.svg)](https://doi.org/10.5281/zenodo.25729655)
+
 **Metasoma** is a decentralized, collaborative inference architecture for supervised early-stage IoT botnet detection. Each device runs a local dynamic graph memory network, updates embeddings from its own observed packet headers, and periodically gossips compact embeddings to overlay peers. A jointly trained GRU memory merger fuses local and gossiped embeddings without any central observer or coordinator.
 
 > Ahmed Lekssays, Lodovico Giaretta, Barbara Carminati, Elena Ferrari, Šarūnas Girdzijauskas  
 > Qatar Computing Research Institute · RISE Research Institutes of Sweden · Università degli Studi dell'Insubria · KTH Royal Institute of Technology
 
-This repository contains the strictly chronological, leakage-free evaluation pipeline (`v2.0-tops-r2`), configuration file, automated leakage tests, archived multi-seed JSON outputs, execution logs, embedded benchmark harness, and deterministic table/figure generator accompanying our ACM TOPS revision.
+This repository contains the strictly chronological, leakage-free evaluation pipeline (`v2.0-tops-r2`), configuration file, automated leakage tests, archived multi-seed JSON outputs, execution logs, embedded benchmark harness, and deterministic table/figure generator accompanying our ACM TOPS revision. Release `v2.0-tops-r2` is archived on Zenodo under DOI [10.5281/zenodo.25729655](https://doi.org/10.5281/zenodo.25729655).
 
 ---
 
