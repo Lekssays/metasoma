@@ -1,0 +1,27 @@
+mirai.csv: hosts=24 active host-seconds=57797 span=7138 s
+  per-host average rate: median 0.57, max 7.25 pkt/s
+  active 1 s windows: median 3, p99 16, max 94 pkt/s; share <= 179.6: 100.00%
+  busiest hosts (peak 1 s): {'192.168.2.110': 94, '192.168.2.107': 91, '192.168.2.113': 24}
+  windows above 179.6: 0 distinct seconds, 0 host-seconds
+torii.csv: hosts=22 active host-seconds=232199 span=213302 s
+  per-host average rate: median 0.27, max 191.13 pkt/s
+  active 1 s windows: median 2, p99 15, max 6008 pkt/s; share <= 179.6: 99.91%
+  busiest hosts (peak 1 s): {'192.168.10.107': 6008, '192.168.10.101': 6008, '192.168.10.109': 846}
+  windows above 179.6: 107 distinct seconds, 213 host-seconds
+    192.168.10.101: 91 s above, peak 6008 pkt/s
+    192.168.10.107: 91 s above, peak 6008 pkt/s
+    192.168.10.109: 16 s above, peak 846 pkt/s
+    192.168.10.135: 1 s above, peak 502 pkt/s
+    192.168.10.142: 1 s above, peak 484 pkt/s
+    192.168.10.145: 1 s above, peak 484 pkt/s
+    192.168.10.150: 1 s above, peak 490 pkt/s
+    192.168.10.151: 1 s above, peak 494 pkt/s
+    192.168.10.152: 1 s above, peak 494 pkt/s
+    192.168.10.153: 1 s above, peak 430 pkt/s
+    192.168.10.155: 1 s above, peak 488 pkt/s
+    192.168.10.165: 2 s above, peak 498 pkt/s
+    192.168.10.166: 1 s above, peak 496 pkt/s
+    192.168.10.175: 1 s above, peak 488 pkt/s
+    192.168.10.185: 1 s above, peak 504 pkt/s
+    192.168.10.195: 1 s above, peak 498 pkt/s
+    192.168.10.205: 1 s above, peak 248 pkt/s
