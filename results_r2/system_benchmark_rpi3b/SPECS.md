@@ -1,6 +1,6 @@
 # Metasoma benchmark on Raspberry Pi 3 Model B: test platform and reproduction
 
-Run ID: `results-metasoma-pi-20261228-143538` (28 December 2026). Benchmark commit: `48dba47`.
+Run ID: `results-metasoma-pi-20261228-143538` (28 December 2026). Benchmark commit: `7cc59da`. The `COMMIT` file records `48dba47`, the same code before the repository history was rewritten with new commit messages.
 
 Values were read from the device or from the run's own logs. Items marked † come from the board's published specification. Items that nobody recorded are listed under "Not recorded".
 
@@ -152,7 +152,7 @@ The core is saturated at the 250 and 500 targets, so about 180 packets/s is the 
 1. Write the image above to a microSD card and check its SHA-256 first.
 2. On first boot, create a user with passwordless `sudo`. Without it, `run.sh` can't set the `performance` governor.
 3. Don't upgrade packages. Compare versions with `installed-packages.tsv`.
-4. Build the `metasoma-pi-bench` bundle with `benchmarks/pi_package/build.sh` (commit `48dba47`) and copy it to the Pi. It includes the wheels and needs about 2 GB free.
+4. Build the `metasoma-pi-bench` bundle with `benchmarks/pi_package/build.sh` (commit `7cc59da` or tag `v2.0-tops-r2`) and copy it to the Pi. It includes the wheels and needs about 2 GB free.
 5. Check the bundle, then run it and leave the Pi idle otherwise:
 
 ```bash
