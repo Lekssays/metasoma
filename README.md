@@ -1,192 +1,151 @@
-# Metasoma: Decentralized and Collaborative Early-Stage Detection of IoT Botnets
+# Metasoma
 
-**Metasoma** is a decentralized, collaborative inference architecture for supervised early-stage IoT botnet detection. Each device runs a local dynamic graph memory network, updates embeddings from its own observed packet headers, and periodically gossips compact embeddings to overlay peers. A jointly trained GRU memory merger fuses local and gossiped embeddings without any central observer or coordinator.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25729655.svg)](https://doi.org/10.5281/zenodo.25729655)
 
-> Ahmed Lekssays, Lodovico Giaretta, Barbara Carminati, Elena Ferrari, Šarūnas Girdzijauskas  
-> Qatar Computing Research Institute · RISE Research Institutes of Sweden · Università degli Studi dell'Insubria · KTH Royal Institute of Technology
+Metasoma detects IoT botnets in their early spreading phase without a central monitor. Each device runs a small
+recurrent model on the packets it sends and receives, and shares compact device embeddings with a few peers over a
+gossip overlay. A learned merger combines a device's own embeddings with the ones it receives. Ed25519 signatures, a
+forgery detector and bounded provenance protect the shared embeddings.
 
-This repository contains the strictly chronological, leakage-free evaluation pipeline (`v2.0-tops-r2`), configuration file, automated leakage tests, archived multi-seed JSON outputs, execution logs, embedded benchmark harness, and deterministic table/figure generator accompanying our ACM TOPS revision.
+This repository holds the training and evaluation code, the archived results, a runtime benchmark, and the Go and
+C++ prototype for on-device deployment.
 
----
+## Repository layout
 
-## Quickstart: artifact verification (no raw datasets required, < 2 minutes)
+| Path | Contents |
+|---|---|
+| `configs/default.yaml` | All hyperparameters, dataset paths and seeds |
+| `training/` | Data splitting, models, experiment runner (`run_experiments.py`), security evaluation (`security_eval.py`), dataset preprocessing (`preprocess_*.py`) |
+| `tests/` | Tests for data leakage and metric consistency |
+| `scripts/` | Table and figure generation, per-host packet rate analysis |
+| `benchmarks/` | Single-core runtime benchmark and an offline Raspberry Pi package |
+| `results_r2/` | Archived results: per-seed JSON, logs, checkpoints, figures, benchmark runs |
+| `inference/` | On-device inference (C++ with LibTorch, driven from Go) |
+| `gossip/`, `autopeering/` | Go implementations of embedding gossip and peer selection |
+| `simulator/` | Generator for a Docker Compose network of prototype peers |
 
-All archived multi-seed result JSONs, execution logs, trained checkpoints, and TorchScript exports are included under `results_r2/`. Reviewers can verify all leakage-prevention tests, mathematical table consistency assertions, publication figures, and runtime benchmarks directly from a fresh clone or Zenodo ZIP without downloading raw datasets:
+## Requirements
+
+- Python 3.10 or later and the packages in `requirements.txt`. A CUDA GPU speeds up training but is optional.
+- `tshark`, only to convert the raw packet captures into CSV.
+- Tested on Linux x86_64 with Python 3.10 and PyTorch 2.13.
 
 ```bash
 pip install -r requirements.txt
+```
 
-# 1. Run automated leakage-prevention and metric-consistency unit tests
-pytest tests/test_no_leakage.py -v
+## Quick start
 
-# 2. Verify all mathematical consistency assertions across archived results_r2/*.json
-#    and deterministically regenerate all summary tables and publication EPS/PNG figures
+These steps use only the archived results and need no dataset. Each takes under a minute.
+
+Run the tests:
+
+```bash
+pytest tests/test_no_leakage.py
+```
+
+On a fresh clone, 6 tests pass and 4 are skipped. The skipped tests need the raw datasets in `data/raw/`.
+
+Check the archived results and regenerate the tables and figures:
+
+```bash
 python scripts/generate_tables.py
-
-# 3. Run the self-contained single-thread CPU / Raspberry Pi 2B benchmark (short smoke test)
-python benchmarks/pi_benchmark.py --d-feat 19 --runs 2 --duration 5.0 --peers 20 --rates 50,100
 ```
 
-To re-run all training, transferability, and security experiments end to end from the raw datasets, follow the **Datasets** and **Reproducing all experiments** sections below.
+The script checks the consistency of every result file in `results_r2/`, then writes the figures to
+`results_r2/figures/` and a summary to `results_r2/tables/verified_summary.md`.
 
----
+Run a short runtime benchmark:
 
-## Repository structure
-
-```text
-metasoma/
-├── configs/
-│   └── default.yaml              # Single source of truth for all hyperparameters
-├── training/
-│   ├── leakage_free_data.py      # Chronological per-session 70/15/15 splitter, train-only scaler, RFC-1918 filter
-│   ├── metrics.py                # Binary metrics, benign-only FPR/TNR handling, verified macro/pooled averaging
-│   ├── models_r2.py              # Metasoma (GRU/Mean/Max/Local), LiMNet, Voting, Packet-Only MLP, 4-layer MADE MAF
-│   ├── run_experiments.py        # Main leakage-free experiment runner (all 6 ML suites, multi-seed)
-│   ├── security_eval.py          # White-box adaptive MLP/PGD forgery + adversarial merger hardening + bounded provenance
-│   ├── train_v2.py               # Backward-compatible entry point delegating to run_experiments.py
-│   └── preprocess_*.py           # Raw pcap / Zeek conn.log.labeled preprocessors
-├── benchmarks/
-│   ├── pi_benchmark.py           # Self-contained ARMv7 / single-thread CPU latency, throughput, BW, energy harness
-│   └── README_PI.md              # Step-by-step Raspberry Pi 2 Model B reproduction instructions
-├── tests/
-│   └── test_no_leakage.py        # 10 automated pytest checks for split disjointness, scaler invariance, and metric consistency
-├── scripts/
-│   └── generate_tables.py        # Consistency verifier + deterministic EPS/PNG figure & summary generator
-├── results_r2/                   # Archived per-seed JSON results, logs, figures, and verified_summary.md
-├── inference/                    # C++ / LibTorch on-device inference prototype
-├── gossip/                       # Go gossip protocol implementation
-├── autopeering/                  # Go XOR-distance autopeering implementation
-├── simulator/                    # 1,000-node overlay network simulator
-└── requirements.txt
+```bash
+python benchmarks/pi_benchmark.py --d-feat 19 --runs 2 --duration 5 --peers 20 --rates 50,100 \
+    --threads 1 --out smoke.json
 ```
 
----
+It prints per-component latencies and, for each packet rate, the achieved rate, CPU load, memory and gossip
+bandwidth.
 
 ## Datasets
 
-Three public IoT botnet datasets are used:
+The experiments use three public datasets:
 
-- **MedBIoT** (Guerra-Manzanares et al., ICISSP 2020): Bashlite, Mirai, Torii in an 83-device network (`data/raw/medbiot_csv/`).
-- **Kitsune** (Mirsky et al., NDSS 2018): Mirai early infection in a 12-device network (`data/raw/kitsune_csv/`).
-- **IoT-23** (García et al., CTU-Prague 2020): Zeek `conn.log.labeled` captures (`data/raw/iot23/`). Captures are strictly separated into five genuinely unseen families (`HideAndSeek`, `Hakai`, `Muhstik`, `Kenjiro`, `Trojan`), three cross-network known families (`Mirai`, `Gafgyt`, `Torii`), and benign-only honeypots (`CTU-Honeypot-Capture-4-1`, `5-1`).
+- Kitsune, Mirai capture (Mirsky et al., NDSS 2018)
+- MedBIoT, Bashlite, Mirai and Torii captures (Guerra-Manzanares et al., ICISSP 2020)
+- IoT-23, Zeek `conn.log.labeled` files (Garcia et al., 2020, [doi:10.5281/zenodo.4743746](https://doi.org/10.5281/zenodo.4743746))
 
----
+Download them, then convert them into the CSV format the code reads:
 
-## Environment setup and automated leakage tests
+| Dataset | Input location (default) | Command | Output |
+|---|---|---|---|
+| Kitsune | `data/raw_sources/kitsune/Mirai_pcap.pcap` and `mirai_labels.csv` | `python training/preprocess_kitsune.py` | `data/raw/kitsune_csv/` |
+| MedBIoT | `data/raw_sources/medbiot/` | `python training/preprocess_medbiot.py` | `data/raw/medbiot_csv/` |
+| IoT-23 | `data/raw_sources/iot23/<capture>/bro/conn.log.labeled` | `python training/preprocess_iot23.py` | `data/raw/iot23/` |
 
-Python 3.10+ and PyTorch 2.0+ are recommended (CUDA GPU optional for training, single-thread CPU supported for benchmarking).
+The environment variables `KITSUNE_PCAP_PATH`, `KITSUNE_LABELS_PATH`, `MEDBIOT_PCAP_DIR` and `IOT23_RAW_DIR`
+override the input locations. `configs/default.yaml` lists which IoT-23 captures belong to which malware family.
 
-```bash
-pip install -r requirements.txt
-pytest tests/test_no_leakage.py -v
-```
+## Running the experiments
 
-`tests/test_no_leakage.py` enforces ten invariants (six dataset-free checks that run immediately on a fresh clone plus four checks on the raw CSV datasets when present):
-1. Strict chronological 70/15/15 split disjointness on Kitsune, MedBIoT-Bashlite, and MedBIoT-Torii (zero packet overlap across train, val, and test).
-2. Strictly non-overlapping validation and test windows (`window_size=5000`, `eval_stride=5000`).
-3. Train-only `FeatureScaler` invariance to arbitrary mutations of validation/test data.
-4. Strict RFC-1918 private IP identification excluding reserved Class E (`240.0.0.0/4`) scan targets.
-5. Undefined F1/AUROC (`NaN`) with valid FPR/TNR on single-class benign captures.
-6. Exact arithmetic consistency between per-family means and unweighted macro averages.
-7. Numerical equivalence (`< 1e-5`) between compact batched TBPTT and single-window forward passes.
-
----
-
-## Single source of truth hyperparameters (`configs/default.yaml`)
-
-| Parameter | Value | Description |
-| :--- | :--- | :--- |
-| Memory dimension $D$ | 32, 64 (default 32) | Per-device GRU hidden size |
-| Packet feature dimension $d_{\text{feat}}$ | 19 | Train-only quantile-scaled header features + top-16 protocol vocab |
-| Split ratios | 70% / 15% / 15% | Chronological per-session split before windowing |
-| Window size | 5,000 packets | Sequence length |
-| Training stride / Eval stride | 500 / 5,000 | Overlapping windows in train only; non-overlapping in val/test |
-| TBPTT chunk interval | 50 packets | Truncation step size |
-| Gossip interval | 5 s (sweep: 1, 3, 5, 10, 15 s) | Period between peer gossip rounds |
-| Memories per gossip round | 8 | Cap on shared embeddings per round |
-| Optimizer / LR / Epochs | Adam / 0.005 / 10 | Gradient norm clip 1.0, batch size 32 windows |
-| Random seeds | 42, 123, 456 | All ML results report mean ± std across 3 seeds |
-| Salt rotation period $T$ | 30 s | Autopeering salt rotation and provenance TTL |
-
----
-
-## Reproducing all experiments
+Each suite trains and evaluates its models for the seeds given, and writes `results_r2/<suite>/results.json`:
 
 ```bash
-# 1. Core Kitsune & 11-model baselines/ablations (Table 3)
-python training/run_experiments.py core_kitsune --gpu 0 --seeds 42,123,456
-python training/run_experiments.py baselines_kitsune --gpu 0 --seeds 42,123,456
-
-# 2. Multi-dataset in-distribution holdout: Kitsune + MedBIoT (Table 4)
-python training/run_experiments.py indist_all --gpu 0 --seeds 42,123,456
-
-# 3. MedBIoT Leave-One-Family-Out unseen-family transfer (Table 5)
-python training/run_experiments.py transfer_lofo --gpu 0 --seeds 42,123,456
-
-# 4. Strict zero-shot cross-dataset transfer to IoT-23 (Table 7)
-python training/run_experiments.py transfer_iot23 --gpu 0 --seeds 42,123,456
-
-# 5. Gossip frequency sweep on Kitsune (Figure 6)
-python training/run_experiments.py gossip_freq --gpu 0 --seeds 42,123,456
-
-# 6. White-box adaptive forgery + adversarial merger hardening + bounded provenance (Tables 8-9, Figures 7 & 10)
-python training/security_eval.py all --gpu 0
-
-# 7. Single-thread CPU / Raspberry Pi 2B benchmark (Table 10)
-python benchmarks/pi_benchmark.py --d-feat 19 --runs 5 --duration 10.0 --peers 20 --rates 50,100,250,500
-
-# 8. Verify consistency assertions and regenerate tables + publication EPS figures
-python scripts/generate_tables.py
+python training/run_experiments.py <suite> --gpu 0 --seeds 42,123,456
 ```
 
----
+| Suite | What it evaluates |
+|---|---|
+| `core_kitsune` | Metasoma and centralized LiMNet on Kitsune |
+| `baselines_kitsune` | Baselines on Kitsune (local, federated, voting, packet-only) and Metasoma with mean or max merging |
+| `indist_all` | Training and testing on Kitsune and MedBIoT together |
+| `transfer_lofo` | Transfer to a MedBIoT family left out of training |
+| `transfer_iot23` | Zero-shot transfer to IoT-23 |
+| `gossip_freq` | Effect of the gossip interval |
 
-## Verified leakage-free results (3 seeds, mean ± std)
+The security evaluation covers embedding forgery attacks and the storage and bandwidth cost of provenance:
 
-### Kitsune single-network baselines and ablations (Table 3)
+```bash
+python training/security_eval.py all --gpu 0      # or: forgery, provenance
+```
 
-| Model | Paradigm | PKT AUROC (%) | PKT F1 | NMAL AUROC (%) | NMAL F1 | NATK AUROC (%) | NATK F1 |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| LiMNet ($D=32$) | Centralized | 95.14 ± 2.75 | 0.873 ± 0.053 | 82.77 ± 1.19 | 0.645 ± 0.025 | 94.34 ± 2.69 | 0.837 ± 0.044 |
-| LiMNet ($D=64$) | Centralized | 97.04 ± 1.38 | 0.919 ± 0.009 | 94.47 ± 0.90 | 0.844 ± 0.021 | 96.47 ± 1.26 | 0.867 ± 0.022 |
-| Packet-Only MLP | Local | 66.34 ± 0.04 | 0.633 ± 0.000 | 74.35 ± 0.13 | 0.547 ± 0.000 | 72.13 ± 0.07 | 0.610 ± 0.000 |
-| Packet-Only RF | Local | 66.73 ± 0.01 | 0.633 ± 0.000 | 76.53 ± 0.01 | 0.556 ± 0.001 | 75.03 ± 0.17 | 0.630 ± 0.000 |
-| FedAvg Local ($D=32$) | Federated (9.22 MB) | 69.95 ± 3.62 | 0.644 ± 0.015 | 75.35 ± 2.33 | 0.560 ± 0.012 | 68.89 ± 9.38 | 0.620 ± 0.026 |
-| Local-Only ($D=32$) | Local GRL | 81.92 ± 1.21 | 0.699 ± 0.012 | 80.28 ± 2.06 | 0.582 ± 0.013 | 84.83 ± 0.86 | 0.734 ± 0.012 |
-| Metasoma-Mean ($D=32$) | Gossip (mean) | 80.89 ± 1.74 | 0.697 ± 0.016 | 80.86 ± 1.69 | 0.584 ± 0.009 | 83.81 ± 1.15 | 0.728 ± 0.021 |
-| Metasoma-Max ($D=32$) | Gossip (max) | 80.85 ± 1.59 | 0.700 ± 0.010 | 80.68 ± 1.98 | 0.580 ± 0.011 | 83.56 ± 0.97 | 0.725 ± 0.018 |
-| Decent. Voting ($D=32$) | Gossip (scores) | 82.41 ± 1.07 | 0.705 ± 0.006 | 80.42 ± 1.90 | 0.576 ± 0.014 | 85.00 ± 0.74 | 0.739 ± 0.011 |
-| **Metasoma-GRU ($D=32$)** | Gossip (GRU) | 83.70 ± 0.44 | 0.714 ± 0.003 | 83.52 ± 1.32 | 0.604 ± 0.011 | 86.53 ± 0.82 | **0.746 ± 0.002** |
-| **Metasoma-GRU ($D=64$)** | Gossip (GRU) | **84.18 ± 0.59** | **0.719 ± 0.005** | **85.43 ± 0.25** | **0.624 ± 0.001** | **87.21 ± 1.08** | 0.741 ± 0.003 |
+After a run, `python scripts/generate_tables.py` rebuilds the tables and figures from the new results.
 
-### Multi-dataset in-distribution holdout for Metasoma-GRU ($D=32$, Table 4)
+## Runtime benchmark
 
-| Family | PKT F1 | PKT AUROC | NMAL F1 | NMAL AUROC | NATK F1 | NATK AUROC |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Kitsune-Mirai | 0.580 ± 0.022 | 0.726 ± 0.011 | 0.550 ± 0.014 | 0.751 ± 0.022 | 0.577 ± 0.039 | 0.755 ± 0.013 |
-| MedBIoT-Bashlite | 0.836 ± 0.013 | 0.836 ± 0.008 | 0.813 ± 0.010 | 0.887 ± 0.006 | 0.794 ± 0.008 | 0.889 ± 0.006 |
-| MedBIoT-Mirai | 0.933 ± 0.004 | 0.994 ± 0.001 | 0.846 ± 0.003 | 0.894 ± 0.013 | 0.852 ± 0.004 | 0.942 ± 0.002 |
-| MedBIoT-Torii | 0.825 ± 0.006 | 0.809 ± 0.011 | 0.779 ± 0.003 | 0.906 ± 0.027 | 0.709 ± 0.005 | 0.936 ± 0.020 |
-| **Macro avg. (exact mean)** | **0.793 ± 0.007** | **0.841 ± 0.006** | **0.747 ± 0.003** | **0.860 ± 0.011** | **0.733 ± 0.009** | **0.880 ± 0.004** |
-| Pooled avg. (concatenated) | 0.840 ± 0.008 | 0.894 ± 0.002 | 0.787 ± 0.003 | 0.882 ± 0.009 | 0.774 ± 0.004 | 0.888 ± 0.012 |
+`benchmarks/pi_benchmark.py` measures per-packet latency, throughput, CPU load, memory and gossip bandwidth on one
+CPU thread, with simulated peers over loopback. The full run used for the archived results:
 
-### Security and system overhead highlights
+```bash
+python benchmarks/pi_benchmark.py --d-feat 19 --runs 5 --duration 10 --peers 20 \
+    --rates 50,100,250,500 --threads 1 --out results.json
+```
 
-- **White-box adaptive forgery (Table 8):** Non-adaptive MLP/PGD ($\lambda=0$) yields 0.00% Joint ASR at 2% honest rejection; adaptive MLP stays $\le 1.27\%$; per-sample 200-step adaptive PGD exposes 18.69% Joint ASR on the standard merger ($\lambda=0.01$), which adversarial sticky-merger hardening reduces to **0.91%** ($\lambda=0.01$) and **0.00%** ($\lambda \ge 0.1$).
-- **Bounded cryptographic provenance (Table 9):** At $N=1{,}000, k=3, T=30\text{s}$ over 300 s, deduplication + TTL + $B_{\max}=4$ holds storage flat at **7.41 KB/node** (vs. 798.01 KB unbounded, $>107\times$ reduction) and steady-state bandwidth at **0.238 KB/s** (vs. 3.177 KB/s).
-- **Single-thread CPU benchmark (Table 10):** 0.060 ms mean packet pipeline (p99 0.110 ms), 0.027 ms 8-memory GRU merge, 0.229 ms 8-memory MAF check, 0.157 ms dual Ed25519 verification, 109.04 KB core TorchScript size (483.29 KB with MAF), and 3.24%–10.11% single-core CPU across 50–500 pkt/s ($R=5$ trials).
+To run it on a Raspberry Pi without network access or package installation, build the offline package with
+`benchmarks/pi_package/build.sh` (see `benchmarks/pi_package/README.md`). It needs 64-bit Raspberry Pi OS.
+`results_r2/system_benchmark_rpi3b/` holds a run on a Raspberry Pi 3 Model B, and its `SPECS.md` describes the
+platform and how to repeat it.
 
-Full per-seed numbers for MedBIoT LOFO and IoT-23 cross-dataset evaluation are archived in `results_r2/tables/verified_summary.md` and the corresponding `results_r2/*/results.json` files.
+## Deployment prototype
 
----
+The prototype runs Metasoma on real devices. `inference/` runs the exported TorchScript models through LibTorch and
+reads packets per device. `gossip/` exchanges embeddings between peers, and `autopeering/` selects peers. The
+`Dockerfile` builds an image with LibTorch and the Go toolchain. `simulator/generator.py -p <N>` writes a Docker
+Compose file for a network of `N` such peers.
 
 ## Citation
 
+To cite this code, use the archived release:
+
 ```bibtex
-@article{lekssays2026metasoma,
-  title   = {Metasoma: Decentralized and Collaborative Early-Stage Detection of {IoT} Botnets},
-  author  = {Lekssays, Ahmed and Giaretta, Lodovico and Carminati, Barbara and Ferrari, Elena and Girdzijauskas, {\v{S}}ar{\={u}}nas},
-  journal = {ACM Transactions on Privacy and Security (TOPS)},
-  year    = {2026}
+@software{lekssays2026metasoma_code,
+  author    = {Lekssays, Ahmed and Giaretta, Lodovico and Carminati, Barbara and Ferrari, Elena and Girdzijauskas, {\v{S}}ar{\={u}}nas},
+  title     = {Metasoma: Decentralized and Collaborative Early-Stage Detection of {IoT} Botnets},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25729655},
+  url       = {https://doi.org/10.5281/zenodo.25729655}
 }
 ```
+
+## License
+
+GNU General Public License v3.0. See `LICENSE`.
